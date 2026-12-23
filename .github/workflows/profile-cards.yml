@@ -6,6 +6,8 @@ on:
     - cron: '*/30 * * * *'
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - 'profile/**'
       - '!profile/cards/**'
