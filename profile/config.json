@@ -2,8 +2,17 @@
   "username": "longrcb05",
   "name": "NHATLONG",
   "fullName": "Nguyen Nhat Long",
-  "role": "Student at Duy Tan University — building clean web & software",
-  "location": "Da Nang, Vietnam",
+  "greetingLines": [
+    "Hi There!",
+    "I'm Nguyen Nhat Long!"
+  ],
+  "role": "I am a Student at Duy Tan University",
+  "location": "I'm based in Vietnam",
+  "outroLines": [
+    "Thanks for visiting!",
+    "Shoot me a message on Telegram!",
+    "I'm always down to collab :)"
+  ],
   "photo": "avatar.jpg",
   "photoCrop": {
     "left": 18,
@@ -44,32 +53,32 @@
   ],
   "projects": [
     {
-      "name": "longrcb05",
-      "url": "https://github.com/longrcb05/longrcb05",
-      "description": "Animated SVG square-grid GitHub profile cards built with vanilla Node.js.",
-      "language": "JavaScript",
-      "tags": ["svg", "node", "github-actions"]
+      "name": "DriveLinker",
+      "url": "https://github.com/longrcb05/DriveLinker",
+      "description": "Capstone 1 full-stack platform connecting drivers and users, live on Vercel.",
+      "language": "TypeScript",
+      "tags": ["typescript", "capstone", "vercel"]
     },
     {
-      "name": "dtu-web-portal",
-      "url": "https://github.com/longrcb05",
-      "description": "Responsive student web interface styled with Tailwind CSS and PHP backend.",
-      "language": "PHP",
-      "tags": ["tailwind", "php", "web"]
-    },
-    {
-      "name": "algo-playground",
-      "url": "https://github.com/longrcb05",
-      "description": "Data structures and algorithm practice solutions written in C++ and Java.",
-      "language": "C++",
-      "tags": ["algorithms", "dsa", "cpp"]
-    },
-    {
-      "name": "py-toolkit",
-      "url": "https://github.com/longrcb05",
-      "description": "Handy Python automation scripts and study helpers for everyday workflows.",
+      "name": "DriverLinkerAI",
+      "url": "https://github.com/longrcb05/DriverLinkerAI",
+      "description": "AI engine powering smart matching and automation for DriveLinker.",
       "language": "Python",
-      "tags": ["python", "cli", "automation"]
+      "tags": ["python", "ai", "backend"]
+    },
+    {
+      "name": "genz_wallet",
+      "url": "https://github.com/longrcb05/genz_wallet",
+      "description": "Personal finance and expense-tracking mobile wallet for CMU-CS 447.",
+      "language": "Dart",
+      "tags": ["dart", "flutter", "mobile"]
+    },
+    {
+      "name": "web-nha-xe-hai-ha",
+      "url": "https://github.com/longrcb05/web-nha-xe-hai-ha",
+      "description": "Responsive showcase website for Hai Ha Transport, deployed on Vercel.",
+      "language": "HTML",
+      "tags": ["html", "web", "vercel"]
     }
   ],
   "links": [
@@ -100,18 +109,18 @@
   ],
   "colors": {
     "light": {
-      "card": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "secondary": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "card": "#F3F8FC",
+      "border": "#D3E3F0",
+      "text": "#0F1E2E",
+      "secondary": "#546E82",
+      "squares": ["#E2EEF7", "#B8DCF4", "#6BBCEB", "#0284C7", "#075985"]
     },
     "dark": {
-      "card": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "secondary": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "card": "#0C141D",
+      "border": "#1E3044",
+      "text": "#EEF6FC",
+      "secondary": "#8CA6BC",
+      "squares": ["#152332", "#164261", "#0D6DA0", "#0EA5E9", "#38BDF8"]
     }
   }
 }

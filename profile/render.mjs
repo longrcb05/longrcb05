@@ -1,4 +1,3 @@
-import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,33 +25,33 @@ const README_PATH = path.join(ROOT_DIR, 'README.md');
 
 const DEFAULT_COLORS = {
   light: {
-    card: '#FBF3EC',
-    border: '#EAD3CC',
-    text: '#1E0B0C',
-    secondary: '#7A5E5A',
-    squares: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
+    card: '#F3F8FC',
+    border: '#D3E3F0',
+    text: '#0F1E2E',
+    secondary: '#546E82',
+    squares: ['#E2EEF7', '#B8DCF4', '#6BBCEB', '#0284C7', '#075985'],
   },
   dark: {
-    card: '#140A0B',
-    border: '#2E1A1C',
-    text: '#FBF3EC',
-    secondary: '#A98F8B',
-    squares: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
+    card: '#0C141D',
+    border: '#1E3044',
+    text: '#EEF6FC',
+    secondary: '#8CA6BC',
+    squares: ['#152332', '#164261', '#0D6DA0', '#0EA5E9', '#38BDF8'],
   },
 };
 
-// 7 portrait shades per mode.
-// Light mode: shade 1 (bright highlight) -> shade 7 (darkest hair/eyes) gets darker.
-// Dark mode: FLIPPED so shade 1 (bright skin highlight) is luminous & shade 7 (dark hair/eyes) stays deep shadow.
+// 7 portrait shades per mode (Nordic Ocean Blue).
+// Light mode: shade 1 (bright highlight) -> shade 7 (darkest hair/eyes) gets deeper.
+// Dark mode: FLIPPED so shade 1 (bright skin highlight) is soft luminous sky blue & shade 7 stays deep shadow.
 const PORTRAIT_SHADES = {
-  light: ['#F7D0C9', '#F4B4AA', '#F09187', '#E8655E', '#D91920', '#9E0B11', '#540508'],
-  dark: ['#FF9497', '#FF6468', '#E92B30', '#C41319', '#941015', '#680C11', '#3B0A0E'],
+  light: ['#D7EAF8', '#B8DCF4', '#8EC8EE', '#58ADE4', '#0284C7', '#075985', '#082F49'],
+  dark: ['#93D8FC', '#56C6FA', '#29A8EA', '#0E81C2', '#105A8A', '#133C5C', '#1A2D42'],
 };
 
-// Distinct harmonious shades for the 10x10 language grid (up to 6 slices)
+// Distinct harmonious Nordic Blue / Teal shades for the 10x10 language grid (up to 6 slices)
 const LANG_PALETTE = {
-  light: ['#E1141A', '#9A0B10', '#F08A80', '#D97706', '#6D4C52', '#B59B95'],
-  dark: ['#FF5A5E', '#E1141A', '#FF9F68', '#C94A6A', '#9A1218', '#7A5E5A'],
+  light: ['#0284C7', '#0D9488', '#38BDF8', '#6366F1', '#075985', '#7C93A6'],
+  dark: ['#38BDF8', '#2DD4BF', '#60A5FA', '#818CF8', '#0284C7', '#64748B'],
 };
 
 const LANG_DOT_COLORS = {
@@ -68,6 +67,8 @@ const LANG_DOT_COLORS = {
   Go: '#00ADD8',
   Rust: '#DEA584',
   Shell: '#89E051',
+  Dart: '#00B4AB',
+  'C#': '#178600',
 };
 
 function seededRandom(seed) {
@@ -78,10 +79,6 @@ function seededRandom(seed) {
     r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
     return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
   };
-}
-
-function shortCommitHash(message, date) {
-  return crypto.createHash('sha1').update(`${message}|${date}`).digest('hex').slice(0, 7);
 }
 
 // ============================================================================
@@ -148,7 +145,7 @@ async function renderHeaderCard(config, portraitMatrix, mode, theme) {
   const nameSweepRects = [];
   const litColor = mode === 'light' ? theme.squares[3] : theme.squares[4];
   const litDeepColor = mode === 'light' ? theme.squares[4] : theme.squares[3];
-  const sweepColor = mode === 'light' ? '#FFF8F6' : '#FFFFFF';
+  const sweepColor = mode === 'light' ? '#F5FBFF' : '#FFFFFF';
 
   for (let r = 0; r < rows; r += 1) {
     for (let c = 0; c < cols; c += 1) {
@@ -185,19 +182,33 @@ async function renderHeaderCard(config, portraitMatrix, mode, theme) {
     }
   }
 
-  // --- Role & Location underneath ---
-  const roleLines = wrapText(config.role, 72, 2);
-  const roleTextSvg = roleLines
-    .map(
-      (line, idx) =>
-        `<text x="434" y="${282 + idx * 27}" font-size="18" font-weight="700" fill="${theme.text}">${esc(line)}</text>`
-    )
-    .join('\n    ');
-
-  const metaY = roleLines.length > 1 ? 354 : 336;
-  const locationText = config.location || '';
+  // --- Animated Typing Greeting + Typing Role + Typing Location (with trailing pixel icons!) ---
+  const greetingLines =
+    Array.isArray(config.greetingLines) && config.greetingLines.length >= 2
+      ? config.greetingLines.slice(0, 2)
+      : ['Hi There!', `I'm ${config.fullName || config.name}!`];
+  const roleText = config.role || 'I am a Student at Duy Tan University';
+  const locationText = config.location || "I'm based in Vietnam";
   const handleText = `@${config.username}`;
   const fullNameText = config.fullName || config.name;
+
+  // Exact JetBrains Mono widths (0.60 * fontSize per char) so trailing icons sit right behind text
+  const textX = 434;
+  const g1TextW = Math.round(greetingLines[0].length * 12.6);
+  const g2TextW = Math.round(greetingLines[1].length * 12.6);
+  const roleTextW = Math.round(roleText.length * 9.6);
+  const locTextW = Math.round(locationText.length * 8.7);
+
+  const g1Clear = g1TextW + 34;
+  const g2Clear = g2TextW + 34;
+  const roleClear = roleTextW + 36;
+  const locClear = locTextW + 38;
+  const greetDur = 10;
+  const lineDur = 12;
+
+  const goldHi = mode === 'light' ? '#F59E0B' : '#FBBF24';
+  const goldDeep = mode === 'light' ? '#D97706' : '#F59E0B';
+  const tealAcc = mode === 'light' ? '#0D9488' : '#2DD4BF';
 
   // Legend squares on the right of the divider
   const legendSquares = theme.squares
@@ -242,25 +253,119 @@ async function renderHeaderCard(config, portraitMatrix, mode, theme) {
       48% { opacity: 0.42; }
       54%, 100% { opacity: 0; }
     }
-    .hdr-meta { opacity: 1; animation: metaFade ${duration}s ease-in-out infinite; }
-    @keyframes metaFade {
-      0%, 10% { opacity: 0; transform: translateY(6px); }
-      17%, 82% { opacity: 1; transform: translateY(0); }
-      90%, 100% { opacity: 0; transform: translateY(6px); }
+
+    /* Row 1: Cycling typewriter greeting (Line 1 / Line 2) + trailing icons */
+    .gr-1 { opacity: 0; animation: greetShow1 ${greetDur}s linear infinite; }
+    @keyframes greetShow1 {
+      0%, 44% { opacity: 1; }
+      46%, 100% { opacity: 0; }
     }
+    .gr-1-shut { transform: translateX(${g1Clear}px); animation: greetType1 ${greetDur}s steps(${Math.max(10, greetingLines[0].length + 2)}, end) infinite; }
+    @keyframes greetType1 {
+      0% { transform: translateX(0px); }
+      13%, 37% { transform: translateX(${g1Clear}px); }
+      44%, 100% { transform: translateX(0px); }
+    }
+    .gr-2 { opacity: 1; animation: greetShow2 ${greetDur}s linear infinite; }
+    @keyframes greetShow2 {
+      0%, 47% { opacity: 0; }
+      48%, 96% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+    .gr-2-shut { transform: translateX(${g2Clear}px); animation: greetType2 ${greetDur}s steps(${Math.max(16, greetingLines[1].length + 2)}, end) infinite; }
+    @keyframes greetType2 {
+      0%, 48% { transform: translateX(0px); }
+      64%, 89% { transform: translateX(${g2Clear}px); }
+      96%, 100% { transform: translateX(0px); }
+    }
+
+    /* Row 2: Typewriter university role + trailing graduation cap icon */
+    .role-shut { transform: translateX(${roleClear}px); animation: roleType ${lineDur}s steps(${Math.max(20, roleText.length + 2)}, end) infinite; }
+    @keyframes roleType {
+      0%, 3% { transform: translateX(0px); }
+      19%, 82% { transform: translateX(${roleClear}px); }
+      91%, 100% { transform: translateX(0px); }
+    }
+
+    /* Row 3: Typewriter location + trailing Vietnam pixel flag */
+    .loc-shut { transform: translateX(${locClear}px); animation: locType ${lineDur}s steps(${Math.max(14, locationText.length + 2)}, end) infinite; }
+    @keyframes locType {
+      0%, 14% { transform: translateX(0px); }
+      28%, 82% { transform: translateX(${locClear}px); }
+      91%, 100% { transform: translateX(0px); }
+    }
+
+    .gr-cur { opacity: 0; animation: curBlink 0.85s steps(2, start) infinite; }
+    @keyframes curBlink { 0%, 49% { opacity: 0.95; } 50%, 100% { opacity: 0.12; } }
+    .wave-hand { transform-box: fill-box; transform-origin: 65% 80%; animation: handWave 1.8s ease-in-out infinite; }
+    @keyframes handWave {
+      0%, 55%, 100% { transform: rotate(0deg); }
+      12%, 34% { transform: rotate(18deg); }
+      23%, 44% { transform: rotate(-12deg); }
+    }
+    .spark-twk { transform-box: fill-box; transform-origin: center; animation: spkTwk 2s ease-in-out infinite; }
+    @keyframes spkTwk { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.16); } }
   `;
 
-  // Location pin line icon (16x16)
-  const pinIcon = `
-    <g transform="translate(434, ${metaY - 13}) scale(0.68)">
-      <path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z" fill="none" stroke="${theme.squares[3]}" stroke-width="2.2" stroke-linejoin="round"/>
-      <rect x="10" y="9" width="4" height="4" rx="1" fill="${theme.squares[3]}"/>
+  // Trailing Pixel Waving Hand icon (placed right after "Hi There!")
+  const waveX = textX + g1TextW + 10;
+  const pixelWaveBehind = `
+    <g class="wave-hand" transform="translate(${waveX}, 266)">
+      <rect x="4" y="0" width="4" height="8" rx="1.2" fill="${goldHi}"/>
+      <rect x="9" y="1" width="4" height="8" rx="1.2" fill="${goldHi}"/>
+      <rect x="14" y="3" width="4" height="7" rx="1.2" fill="${goldDeep}"/>
+      <rect x="0" y="7" width="4" height="6" rx="1.2" fill="${goldDeep}"/>
+      <rect x="3" y="8" width="14" height="10" rx="2.5" fill="${goldHi}"/>
+      <rect x="5" y="10" width="4" height="4" rx="1" fill="#FEF3C7" opacity="0.65"/>
+    </g>`;
+
+  // Trailing Pixel Sparkle/Star icon (placed right after "I'm Nguyen Nhat Long!")
+  const sparkX = textX + g2TextW + 10;
+  const pixelSparkBehind = `
+    <g class="spark-twk" transform="translate(${sparkX}, 267)">
+      <rect x="7" y="0" width="4.5" height="4.5" rx="1.2" fill="${goldHi}"/>
+      <rect x="7" y="14" width="4.5" height="4.5" rx="1.2" fill="${goldHi}"/>
+      <rect x="0" y="7" width="4.5" height="4.5" rx="1.2" fill="${tealAcc}"/>
+      <rect x="14" y="7" width="4.5" height="4.5" rx="1.2" fill="${tealAcc}"/>
+      <rect x="6" y="6" width="6.5" height="6.5" rx="1.6" fill="${litColor}"/>
+    </g>`;
+
+  // Trailing Pixel Graduation Cap icon (placed right after "I am a Student at Duy Tan University")
+  const eduX = textX + roleTextW + 10;
+  const pixelGradCapBehind = `
+    <g transform="translate(${eduX}, 319)">
+      <rect x="0" y="4" width="22" height="5.5" rx="1.5" fill="${litColor}"/>
+      <rect x="4" y="0" width="14" height="4.5" rx="1.3" fill="${theme.squares[4]}"/>
+      <rect x="4" y="10.5" width="14" height="5" rx="1.4" fill="${theme.squares[2]}"/>
+      <rect x="19" y="10" width="3" height="6" rx="1" fill="${goldHi}"/>
+    </g>`;
+
+  // Trailing Pixel Vietnam Flag icon (placed right after "I'm based in Vietnam")
+  const flagX = textX + locTextW + 10;
+  const pixelVnFlagBehind = `
+    <g transform="translate(${flagX}, 359)">
+      <rect x="0" y="0" width="24" height="16" rx="3" fill="#DA251D" stroke="${theme.border}" stroke-width="0.8"/>
+      <rect x="10.5" y="3.5" width="3" height="9" rx="0.8" fill="#FFCD00"/>
+      <rect x="7.5" y="6.5" width="9" height="3" rx="0.8" fill="#FFCD00"/>
+      <rect x="9.5" y="5.5" width="5" height="5" rx="1" fill="#FFCD00"/>
     </g>`;
 
   const handlePillW = Math.max(108, handleText.length * 9 + 28);
   const handlePillX = 1244 - handlePillW;
 
   const body = `
+  <defs>
+    <clipPath id="hdr-greet-clip">
+      <rect x="${textX - 2}" y="256" width="660" height="42"/>
+    </clipPath>
+    <clipPath id="hdr-role-clip">
+      <rect x="${textX - 2}" y="312" width="660" height="34"/>
+    </clipPath>
+    <clipPath id="hdr-loc-clip">
+      <rect x="${textX - 2}" y="352" width="580" height="32"/>
+    </clipPath>
+  </defs>
+
   <!-- Left 40x40 portrait frame -->
   <rect x="${frameX}" y="${frameY}" width="${frameSize}" height="${frameSize}" rx="12" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.2"/>
   <g>${portraitRects.join('')}</g>
@@ -274,16 +379,50 @@ async function renderHeaderCard(config, portraitMatrix, mode, theme) {
   ${legendSquares}
   <text x="1220" y="249" font-size="10.5" fill="${theme.secondary}">More</text>
 
-  <!-- Role & Location -->
-  <g class="hdr-meta">
-    ${roleTextSvg}
-    ${pinIcon}
-    <text x="456" y="${metaY}" font-size="14" fill="${theme.secondary}">${esc(locationText)}</text>
-    <text x="434" y="388" font-size="12.5" fill="${theme.secondary}">${esc(fullNameText)}</text>
-    <rect x="${handlePillX}" y="${metaY - 19}" width="${handlePillW}" height="28" rx="7" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.2"/>
-    <rect x="${handlePillX + 10}" y="${metaY - 9}" width="8" height="8" rx="2" fill="${theme.squares[3]}"/>
-    <text x="${handlePillX + 24}" y="${metaY}" font-size="13" font-weight="700" fill="${theme.text}">${esc(handleText)}</text>
+  <!-- Row 1: Cycling Typing Greeting + Trailing Pixel Icons -->
+  <g clip-path="url(#hdr-greet-clip)">
+    <g class="gr-1">
+      <text x="${textX}" y="286" font-size="21" font-weight="700" fill="${litColor}">${esc(greetingLines[0])}</text>
+      ${pixelWaveBehind}
+      <g class="gr-1-shut">
+        <rect x="${textX}" y="258" width="656" height="36" fill="${theme.card}"/>
+        <rect class="gr-cur" x="${textX}" y="266" width="10" height="21" rx="2.5" fill="${litColor}"/>
+      </g>
+    </g>
+    <g class="gr-2">
+      <text x="${textX}" y="286" font-size="21" font-weight="700" fill="${litColor}">${esc(greetingLines[1])}</text>
+      ${pixelSparkBehind}
+      <g class="gr-2-shut">
+        <rect x="${textX}" y="258" width="656" height="36" fill="${theme.card}"/>
+        <rect class="gr-cur" x="${textX}" y="266" width="10" height="21" rx="2.5" fill="${litColor}"/>
+      </g>
+    </g>
   </g>
+
+  <!-- Row 2: Typing University Role + Trailing Pixel Graduation Cap -->
+  <g clip-path="url(#hdr-role-clip)">
+    <text x="${textX}" y="335" font-size="16" font-weight="700" fill="${theme.text}">${esc(roleText)}</text>
+    ${pixelGradCapBehind}
+    <g class="role-shut">
+      <rect x="${textX}" y="314" width="656" height="30" fill="${theme.card}"/>
+      <rect class="gr-cur" x="${textX}" y="320" width="8.5" height="17" rx="2" fill="${theme.squares[3]}"/>
+    </g>
+  </g>
+
+  <!-- Row 3: Typing Location + Trailing Pixel Vietnam Flag -->
+  <g clip-path="url(#hdr-loc-clip)">
+    <text x="${textX}" y="373" font-size="14.5" fill="${theme.secondary}">${esc(locationText)}</text>
+    ${pixelVnFlagBehind}
+    <g class="loc-shut">
+      <rect x="${textX}" y="354" width="576" height="28" fill="${theme.card}"/>
+      <rect class="gr-cur" x="${textX}" y="360" width="8" height="15" rx="2" fill="${theme.squares[2]}"/>
+    </g>
+  </g>
+
+  <!-- GitHub Handle Pill -->
+  <rect x="${handlePillX}" y="352" width="${handlePillW}" height="30" rx="7" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.2"/>
+  <rect x="${handlePillX + 10}" y="363" width="8" height="8" rx="2" fill="${theme.squares[3]}"/>
+  <text x="${handlePillX + 24}" y="372" font-size="13" font-weight="700" fill="${theme.text}">${esc(handleText)}</text>
   `;
 
   return assembleCardSvg({
@@ -291,126 +430,555 @@ async function renderHeaderCard(config, portraitMatrix, mode, theme) {
     height: H,
     title: `${fullNameText} — GitHub Profile Header`,
     theme,
-    regularText: `${locationText} ${fullNameText} Less More`,
-    boldText: `${roleLines.join(' ')} ${handleText}`,
+    regularText: `${locationText} Less More`,
+    boldText: `${greetingLines.join(' ')} ${roleText} ${handleText}`,
     extraCss,
     body,
   });
 }
 
 // ============================================================================
-// CARD 2: ABOUT (git log --graph, 1280 x dynamic)
+// CARD 2: PIXEL DINO RUNNER ARCADE GAME (1280 x 324, pure CSS keyframes)
 // ============================================================================
+function renderPixelSprite(rows, { x = 0, y = 0, px = 5, gap = 0.7, rx = 1.2, palette = {} } = {}) {
+  const parts = [];
+  const step = px + gap;
+  for (let r = 0; r < rows.length; r += 1) {
+    const line = rows[r];
+    for (let c = 0; c < line.length; c += 1) {
+      const ch = line[c];
+      const fill = palette[ch];
+      if (!fill) continue;
+      const sx = (x + c * step).toFixed(1);
+      const sy = (y + r * step).toFixed(1);
+      parts.push(`<rect x="${sx}" y="${sy}" width="${px}" height="${px}" rx="${rx}" fill="${fill}"/>`);
+    }
+  }
+  return parts.join('');
+}
+
 async function renderAboutCard(config, mode, theme) {
   const W = 1280;
-  const commits = (config.about || []).slice(0, 6);
-  const rowHeight = 56;
-  const topOffset = 88;
-  const H = Math.max(280, topOffset + commits.length * rowHeight + 28);
+  const H = 324;
   const duration = 12;
+  const groundY = 252;
+  const dinoX = 180;
 
-  const lineStartY = topOffset + 12;
-  const lineEndY = topOffset + (commits.length - 1) * rowHeight + 12;
-  const lineLen = Math.max(10, lineEndY - lineStartY);
+  const isDark = mode === 'dark';
+  const dinoMain = isDark ? '#38BDF8' : '#0284C7';
+  const dinoShade = isDark ? '#0284C7' : '#075985';
+  const dinoBelly = isDark ? '#BAE6FD' : '#B8DCF4';
+  const cactusMain = isDark ? '#2DD4BF' : '#0D9488';
+  const cactusDark = isDark ? '#0D9488' : '#0F766E';
+  const bugMain = isDark ? '#FBBF24' : '#D97706';
+  const bugDark = isDark ? '#F59E0B' : '#92400E';
+  const birdMain = isDark ? '#A78BFA' : '#7C3AED';
+  const birdDark = isDark ? '#8B5CF6' : '#5B21B6';
+  const bossMain = isDark ? '#FB7185' : '#E11D48';
 
-  const regularChars = [];
-  const boldChars = ['$ git log --graph --oneline', 'main', '(HEAD -> main)'];
+  // --- Subtle contribution-grid sky dots ---
+  const skyDots = [];
+  for (let gy = 68; gy <= 238; gy += 22) {
+    for (let gx = 46; gx <= W - 46; gx += 24) {
+      skyDots.push(
+        `<rect x="${gx}" y="${gy}" width="3.5" height="3.5" rx="1" fill="${theme.squares[0]}" opacity="${isDark ? '0.65' : '0.85'}"/>`
+      );
+    }
+  }
 
-  const rowsSvg = commits
-    .map((item, idx) => {
-      const hash = shortCommitHash(item.message, item.date);
-      const y = topOffset + idx * rowHeight;
-      const isHead = idx === 0;
-      const delay = (0.3 + idx * 0.42).toFixed(2);
-      const nodeColor = isHead
-        ? theme.squares[3]
-        : idx === 1
-          ? theme.squares[2]
-          : theme.squares[1];
-      const msgX = isHead ? 304 : 164;
-      const maxMsgChars = isHead ? 78 : 94;
-      const msg =
-        item.message.length > maxMsgChars
-          ? `${item.message.slice(0, maxMsgChars - 3).trimEnd()}...`
-          : item.message;
-
-      regularChars.push(msg, item.date);
-      boldChars.push(hash);
-
-      const datePillW = Math.max(66, item.date.length * 8.2 + 22);
-      const datePillX = W - 36 - datePillW;
-
-      const headBadge = isHead
-        ? `<rect x="158" y="${y - 2}" width="132" height="26" rx="6" fill="${theme.squares[0]}" stroke="${theme.squares[3]}" stroke-width="1.2"/>
-           <text x="224" y="${y + 15}" text-anchor="middle" font-size="12" font-weight="700" fill="${theme.squares[3]}">(HEAD -&gt; main)</text>`
-        : '';
-
-      const headHalo = isHead
-        ? `<rect x="46" y="${y}" width="22" height="22" rx="5.5" fill="none" stroke="${theme.squares[3]}" stroke-width="1.4" opacity="0.5"/>`
-        : '';
-
-      return `
-      <g class="log-row" style="animation-delay:${delay}s">
-        ${headHalo}
-        <rect x="50" y="${y + 4}" width="14" height="14" rx="3.5" fill="${nodeColor}" stroke="${theme.card}" stroke-width="2"/>
-        <text x="82" y="${y + 16}" font-size="14" font-weight="700" fill="${theme.squares[3]}">${esc(hash)}</text>
-        ${headBadge}
-        <text x="${msgX}" y="${y + 16}" font-size="14.5" fill="${theme.text}">${esc(msg)}</text>
-        <rect x="${datePillX}" y="${y - 1}" width="${datePillW}" height="24" rx="6" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
-        <text x="${datePillX + datePillW / 2}" y="${y + 15}" text-anchor="middle" font-size="12" fill="${theme.secondary}">${esc(item.date)}</text>
+  // --- Day Sun (light mode) vs Night Crescent Moon & Twinkling Stars (dark mode) ---
+  const sunSprite = [
+    '..Y.Y..',
+    '.YYYYY.',
+    'YYOOOYY',
+    '.YYYYY.',
+    '..Y.Y..',
+  ];
+  const moonSprite = [
+    '..MMM.',
+    '.MM...',
+    'MM....',
+    'MM....',
+    '.MM...',
+    '..MMM.',
+  ];
+  const skyCelestial = isDark
+    ? `
+      <g transform="translate(1158, 72)">
+        ${renderPixelSprite(moonSprite, { px: 5.5, gap: 1, rx: 1.4, palette: { M: '#FDE68A' } })}
+      </g>
+      <rect class="star-1" x="1110" y="82" width="5" height="5" rx="1.2" fill="#FDE68A"/>
+      <rect class="star-2" x="1042" y="96" width="4" height="4" rx="1" fill="#FBF3EC"/>
+      <rect class="star-1" x="920" y="76" width="4.5" height="4.5" rx="1" fill="#FDE68A"/>
+      <rect class="star-2" x="774" y="88" width="4" height="4" rx="1" fill="#FBF3EC"/>
+      <rect class="star-1" x="518" y="78" width="4.5" height="4.5" rx="1" fill="#FDE68A"/>
+      <rect class="star-2" x="342" y="92" width="4" height="4" rx="1" fill="#FBF3EC"/>`
+    : `
+      <g class="sq sun-spin" transform="translate(1156, 70)">
+        ${renderPixelSprite(sunSprite, { px: 5.5, gap: 1, rx: 1.4, palette: { Y: '#FBBF24', O: '#F59E0B' } })}
       </g>`;
-    })
-    .join('\n');
+
+  // --- Parallax pixel clouds ---
+  const cloudSprite = [
+    '...CCCC...',
+    '.CCCCCCCC.',
+    'CCCCCCCCCC',
+  ];
+  const cloudColor = isDark ? '#182A3B' : '#DCEAF5';
+  const cloudHighlight = isDark ? '#233C54' : '#EBF4FB';
+  const cloudPalette = { C: cloudColor };
+  const cloudSmallSprite = ['..CCCC..', 'CCCCCCCC'];
+
+  // --- Scrolling pixel ground track (tiled twice across 1200px for seamless loop) ---
+  const groundTileW = 600;
+  const pebbles = [
+    [18, 6, 12], [64, 12, 6], [110, 7, 18], [168, 13, 8], [214, 6, 10],
+    [270, 11, 16], [332, 7, 8], [386, 13, 14], [442, 6, 10], [498, 12, 18], [556, 7, 8],
+  ];
+  const buildGroundTile = (offsetX) =>
+    pebbles
+      .map(
+        ([px, py, pw], idx) =>
+          `<rect x="${offsetX + px}" y="${groundY + py}" width="${pw}" height="4" rx="1.5" fill="${
+            idx % 3 === 0 ? theme.squares[2] : theme.squares[1]
+          }" opacity="0.7"/>`
+      )
+      .join('');
+
+  // --- Pixel Dino T-Rex Sprite (13x12 grid, px=4.8, gap=0.7 -> ~71x66px) ---
+  // Positioned so feet rest right at y = groundY (252)
+  const dinoPx = 4.8;
+  const dinoGap = 0.7;
+  const dinoStep = dinoPx + dinoGap;
+  const dinoTopY = groundY - 12 * dinoStep + 1;
+
+  const dinoBodyRows = [
+    '......RRRRRR.',
+    '.....RERRRRRR',
+    '.....RRRRRRRR',
+    '.....RRRRR...',
+    '.....RRRRRRR.',
+    'R...RRRRR....',
+    'R..RRRRRRR...',
+    'RR.RRRRRRBR..',
+    'RRRRRRRRRB...',
+    '.RRRRRRRR....',
+  ];
+  const dinoLegARows = [
+    '..RR...RR....',
+    '..RRR...R....',
+  ];
+  const dinoLegBRows = [
+    '...RR..RR....',
+    '...R...RRR...',
+  ];
+  const dinoPalette = {
+    R: dinoMain,
+    D: dinoShade,
+    B: dinoBelly,
+    E: theme.card,
+  };
+
+  const dinoBodySvg = renderPixelSprite(dinoBodyRows, {
+    x: 0,
+    y: 0,
+    px: dinoPx,
+    gap: dinoGap,
+    rx: 1.3,
+    palette: dinoPalette,
+  });
+  const dinoLegASvg = renderPixelSprite(dinoLegARows, {
+    x: 0,
+    y: 10 * dinoStep,
+    px: dinoPx,
+    gap: dinoGap,
+    rx: 1.3,
+    palette: dinoPalette,
+  });
+  const dinoLegBSvg = renderPixelSprite(dinoLegBRows, {
+    x: 0,
+    y: 10 * dinoStep,
+    px: dinoPx,
+    gap: dinoGap,
+    rx: 1.3,
+    palette: dinoPalette,
+  });
+
+  // --- Obstacle 1: Classic Pixel Cactus ---
+  const cactusRows = [
+    '...GG...',
+    '..GGGG..',
+    'G.GGGG.G',
+    'G.GGGG.G',
+    'GGGGGG.G',
+    '.GGGGGGG',
+    '..GGGG..',
+    '..GDDG..',
+    '..GGGG..',
+    '..GGGG..',
+  ];
+  const cactusSvg = renderPixelSprite(cactusRows, {
+    x: 0,
+    y: groundY - 10 * 5.2,
+    px: 4.5,
+    gap: 0.7,
+    rx: 1.2,
+    palette: { G: cactusMain, D: cactusDark },
+  });
+
+  // --- Obstacle 2: Pixel BUG Monster (creepy-cute dev beetle!) ---
+  const bugRows = [
+    '.A....A.',
+    '..BBBB..',
+    '.BEEEEB.',
+    'BBBBBBBB',
+    'B.BBBB.B',
+    '.BBBBBB.',
+    'B.B..B.B',
+  ];
+  const bugSvg = `
+    <g>
+      ${renderPixelSprite(bugRows, {
+        x: 0,
+        y: groundY - 7 * 5.6,
+        px: 4.9,
+        gap: 0.7,
+        rx: 1.3,
+        palette: { B: bugMain, A: bugDark, E: theme.card },
+      })}
+      <rect x="6" y="${groundY - 56}" width="32" height="14" rx="3.5" fill="${bugMain}" opacity="0.2" stroke="${bugMain}" stroke-width="1"/>
+      <text x="22" y="${groundY - 46}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${bugMain}">BUG</text>
+    </g>`;
+
+  // --- Obstacle 3: Swooping Flapping Pixel Pterodactyl Bird (mid-high, Dino ducks under!) ---
+  const birdFrameA = [
+    '....WW....',
+    '...WWW....',
+    '..WWWW....',
+    'BBWWWWWW..',
+    '.BBEWWWWWW',
+    '....WWWW..',
+  ];
+  const birdFrameB = [
+    '..........',
+    '..........',
+    'BBWWWWWW..',
+    '.BBEWWWWWW',
+    '..WWWWWW..',
+    '...WWW....',
+  ];
+  const birdY = 148;
+  const birdPalette = { W: birdMain, B: birdDark, E: theme.card };
+  const birdSvg = `
+    <g class="bird-a">${renderPixelSprite(birdFrameA, { x: 0, y: birdY, px: 4.8, gap: 0.7, rx: 1.2, palette: birdPalette })}</g>
+    <g class="bird-b">${renderPixelSprite(birdFrameB, { x: 0, y: birdY, px: 4.8, gap: 0.7, rx: 1.2, palette: birdPalette })}</g>
+  `;
+
+  // --- Obstacle 4: Boss Double 404 Barrier ---
+  const bossRows = [
+    '..GG.....GG..',
+    '.GGGG...GGGG.',
+    'G.GG.G.G.GG.G',
+    'GGGGGG.GGGGGG',
+    '.GGGG...GGGG.',
+    '..GG.....GG..',
+    '..GG.....GG..',
+    '..GG.....GG..',
+    '..GG.....GG..',
+  ];
+  const bossSvg = `
+    <g>
+      ${renderPixelSprite(bossRows, {
+        x: 0,
+        y: groundY - 9 * 5.2,
+        px: 4.5,
+        gap: 0.7,
+        rx: 1.2,
+        palette: { G: bossMain },
+      })}
+      <rect x="16" y="${groundY - 66}" width="36" height="15" rx="4" fill="${bossMain}"/>
+      <text x="34" y="${groundY - 55}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">404</text>
+    </g>`;
+
+  // --- Score HUD steps synchronized with each obstacle cleared ---
+  // Obstacle clear times: Cactus 23.5%, Bug 46.5%, Bird duck 68.5%, 404 Boss 88.5%
+  const scoreSteps = [
+    { val: '0000', start: 0, end: 23.5, rest: 0 },
+    { val: '0100', start: 23.5, end: 46.5, rest: 0 },
+    { val: '0250', start: 46.5, end: 68.5, rest: 0 },
+    { val: '0400', start: 68.5, end: 88.5, rest: 1 },
+    { val: '0650', start: 88.5, end: 99.5, rest: 0 },
+  ];
+
+  const scoreCss = [];
+  const scoreSvg = [];
+  scoreSteps.forEach((s, idx) => {
+    const pre = Math.max(0, Number((s.start - 0.1).toFixed(2)));
+    const endPre = Math.max(s.start + 0.1, Number((s.end - 0.1).toFixed(2)));
+    const kf =
+      idx === 0
+        ? `0%,${endPre}%{opacity:1;}${s.end}%,100%{opacity:0;}`
+        : `0%,${pre}%{opacity:0;}${s.start}%,${endPre}%{opacity:1;}${s.end}%,100%{opacity:0;}`;
+    scoreCss.push(`.sc-${idx}{opacity:${s.rest};animation:sc${idx} ${duration}s step-end infinite;}`);
+    scoreCss.push(`@keyframes sc${idx}{${kf}}`);
+    scoreSvg.push(
+      `<text class="sc-${idx}" x="668" y="30" font-size="14" font-weight="700" fill="${dinoMain}">${s.val}</text>`
+    );
+  });
+
+  // Floating "+100", "+150", "DUCK! +150", "+250" popups above Dino when clearing each obstacle
+  const popups = [
+    { text: '+100', color: cactusMain, start: 22.5, end: 32 },
+    { text: '+150', color: bugMain, start: 45.5, end: 55 },
+    { text: 'DODGE! +150', color: birdMain, start: 67.5, end: 77 },
+    { text: '+250', color: bossMain, start: 87.5, end: 97 },
+  ];
+  const popupCss = [];
+  const popupSvg = [];
+  popups.forEach((p, idx) => {
+    const pre = Math.max(0, Number((p.start - 0.5).toFixed(2)));
+    const mid = Number((p.start + 1.5).toFixed(2));
+    popupCss.push(`
+      .pop-${idx} { opacity: 0; animation: popAnim${idx} ${duration}s ease-out infinite; }
+      @keyframes popAnim${idx} {
+        0%, ${pre}% { opacity: 0; transform: translateY(8px) scale(0.8); }
+        ${mid}% { opacity: 1; transform: translateY(-4px) scale(1.08); }
+        ${p.end}%, 100% { opacity: 0; transform: translateY(-28px) scale(0.95); }
+      }`);
+    popupSvg.push(
+      `<text class="pop-${idx}" x="${dinoX + 34}" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="${p.color}">${p.text}</text>`
+    );
+  });
+
+  const playerName = String(config.name || config.username || 'PLAYER').toUpperCase();
+  const hudTitle = 'ARCADE // PIXEL DINO RUN';
+  const footerHint = 'JUMP OVER BUGS - DUCK UNDER BIRDS - PURE CSS SVG';
 
   const extraCss = `
-    .branch-line {
-      stroke-dasharray: ${lineLen};
-      stroke-dashoffset: 0;
-      animation: drawBranch ${duration}s ease-in-out infinite;
+    /* Continuous scrolling desert ground */
+    .ground-track {
+      animation: scrollGround 1.37s linear infinite;
     }
-    @keyframes drawBranch {
-      0%, 2% { stroke-dashoffset: ${lineLen}; opacity: 0.4; }
-      20%, 82% { stroke-dashoffset: 0; opacity: 1; }
-      90%, 100% { stroke-dashoffset: ${lineLen}; opacity: 0.4; }
+    @keyframes scrollGround {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-${groundTileW}px); }
     }
-    .log-row {
-      opacity: 1;
-      animation: rowReveal ${duration}s ease-out infinite;
+
+    /* Parallax clouds */
+    .cloud-1 { transform: translateX(360px); animation: cloudDrift1 18s linear -12.5s infinite; }
+    @keyframes cloudDrift1 {
+      0% { transform: translateX(1260px); }
+      100% { transform: translateX(-160px); }
     }
-    @keyframes rowReveal {
-      0%, 2% { opacity: 0; transform: translateX(-10px); }
-      8%, 80% { opacity: 1; transform: translateX(0); }
-      88%, 100% { opacity: 0; transform: translateX(-10px); }
+    .cloud-2 { transform: translateX(840px); animation: cloudDrift2 24s linear -7s infinite; }
+    @keyframes cloudDrift2 {
+      0% { transform: translateX(1260px); }
+      100% { transform: translateX(-160px); }
     }
+
+    /* Sun / twinkling stars */
+    .sun-spin { animation: sunPulse 4s ease-in-out infinite; }
+    @keyframes sunPulse {
+      0%, 100% { transform: translate(1156px, 70px) scale(1); }
+      50% { transform: translate(1156px, 70px) scale(1.08); }
+    }
+    .star-1 { animation: twinkle 2.2s ease-in-out infinite; }
+    .star-2 { animation: twinkle 2.8s ease-in-out 1.1s infinite; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.2; }
+    }
+
+    /* Dino sprinting leg alternation */
+    .dino-leg-a { opacity: 1; animation: legStepA 0.22s steps(2, start) infinite; }
+    .dino-leg-b { opacity: 0; animation: legStepB 0.22s steps(2, start) infinite; }
+    @keyframes legStepA { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes legStepB { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+
+    /* Dino jump and duck choreography synced to obstacles (resting: mid-leap over Bug) */
+    .dino-rig {
+      transform: translate(${dinoX}px, ${(dinoTopY - 76).toFixed(1)}px);
+      transform-origin: 36px 66px;
+      animation: dinoChoreo ${duration}s ease-in-out infinite;
+    }
+    @keyframes dinoChoreo {
+      0%, 17.5% { transform: translate(${dinoX}px, ${dinoTopY.toFixed(1)}px) scale(1, 1); }
+      /* Jump 1: Cactus (passes at 22.4%) */
+      22.4% { transform: translate(${dinoX}px, ${(dinoTopY - 94).toFixed(1)}px) scale(0.96, 1.05); }
+      27.3%, 40.5% { transform: translate(${dinoX}px, ${dinoTopY.toFixed(1)}px) scale(1, 1); }
+      /* Jump 2: Pixel BUG (passes at 45.4%) */
+      45.4% { transform: translate(${dinoX}px, ${(dinoTopY - 94).toFixed(1)}px) scale(0.96, 1.05); }
+      50.3%, 62.5% { transform: translate(${dinoX}px, ${dinoTopY.toFixed(1)}px) scale(1, 1); }
+      /* Duck under swooping Bird (passes at 67.4%) */
+      64.5%, 70.5% { transform: translate(${dinoX}px, ${(dinoTopY + 22).toFixed(1)}px) scale(1.18, 0.66); }
+      72.5%, 82.0% { transform: translate(${dinoX}px, ${dinoTopY.toFixed(1)}px) scale(1, 1); }
+      /* Hero Jump 3: 404 Boss Barrier (passes at 87.4%) */
+      87.4% { transform: translate(${dinoX}px, ${(dinoTopY - 104).toFixed(1)}px) scale(0.95, 1.06); }
+      92.8%, 100% { transform: translate(${dinoX}px, ${dinoTopY.toFixed(1)}px) scale(1, 1); }
+    }
+
+    /* Pixel foot dust puffs */
+    .dust-p { opacity: 0; animation: dustKick 0.55s ease-out infinite; }
+    .dust-p2 { opacity: 0; animation: dustKick 0.55s ease-out 0.27s infinite; }
+    @keyframes dustKick {
+      0% { opacity: 0.85; transform: translate(0px, 0px) scale(1); }
+      100% { opacity: 0; transform: translate(-28px, -10px) scale(0.3); }
+    }
+
+    /* Obstacles scrolling linearly at exact constant ground speed */
+    .obs-1 { transform: translateX(920px); animation: obsRun1 ${duration}s linear infinite; }
+    @keyframes obsRun1 {
+      0%, 2% { transform: translateX(1300px); }
+      28.7%, 100% { transform: translateX(-100px); }
+    }
+    .obs-2 { transform: translateX(${dinoX + 12}px); animation: obsRun2 ${duration}s linear infinite; }
+    @keyframes obsRun2 {
+      0%, 25% { transform: translateX(1300px); }
+      51.7%, 100% { transform: translateX(-100px); }
+    }
+    .obs-3 { transform: translateX(580px); animation: obsRun3 ${duration}s linear infinite; }
+    @keyframes obsRun3 {
+      0%, 47% { transform: translateX(1300px); }
+      73.7%, 100% { transform: translateX(-100px); }
+    }
+    .obs-4 { transform: translateX(1040px); animation: obsRun4 ${duration}s linear infinite; }
+    @keyframes obsRun4 {
+      0%, 67% { transform: translateX(1300px); }
+      93.7%, 100% { transform: translateX(-100px); }
+    }
+
+    /* Pterodactyl flapping wings */
+    .bird-a { opacity: 1; animation: flapA 0.34s steps(2, start) infinite; }
+    .bird-b { opacity: 0; animation: flapB 0.34s steps(2, start) infinite; }
+    @keyframes flapA { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes flapB { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+
+    /* Celebratory COMBO badge */
+    .combo-badge { opacity: 0; animation: comboFlash ${duration}s ease-out infinite; }
+    @keyframes comboFlash {
+      0%, 87% { opacity: 0; transform: scale(0.85); }
+      89% { opacity: 1; transform: scale(1.08); }
+      91%, 96% { opacity: 1; transform: scale(1); }
+      99%, 100% { opacity: 0; transform: scale(0.9); }
+    }
+
+    .hud-pulse { animation: hudBlink 1.1s ease-in-out infinite; }
+    @keyframes hudBlink { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.4; } }
+
+    ${scoreCss.join('\n    ')}
+    ${popupCss.join('\n    ')}
   `;
 
   const body = `
-  <!-- Terminal header bar -->
-  <path d="M 1 16 Q 1 1 16 1 L ${W - 16} 1 Q ${W - 1} 1 ${W - 1} 16 L ${W - 1} 52 L 1 52 Z" fill="${theme.squares[0]}" opacity="0.55"/>
-  <line x1="1" y1="52" x2="${W - 1}" y2="52" stroke="${theme.border}" stroke-width="1.2"/>
-  <rect x="28" y="21" width="11" height="11" rx="2.5" fill="${theme.squares[3]}"/>
-  <rect x="46" y="21" width="11" height="11" rx="2.5" fill="${theme.squares[2]}"/>
-  <rect x="64" y="21" width="11" height="11" rx="2.5" fill="${theme.squares[1]}"/>
-  <text x="92" y="31" font-size="13.5" font-weight="700" fill="${theme.text}">$ git log --graph --oneline</text>
+  <defs>
+    <clipPath id="dino-arena-clip">
+      <rect x="34" y="60" width="1212" height="218" rx="9"/>
+    </clipPath>
+  </defs>
 
-  <rect x="${W - 102}" y="14" width="72" height="24" rx="6" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.2"/>
-  <rect x="${W - 92}" y="22" width="8" height="8" rx="2" fill="${theme.squares[3]}"/>
-  <text x="${W - 78}" y="30" font-size="12" font-weight="700" fill="${theme.text}">main</text>
+  <!-- Arcade HUD top bar -->
+  <path d="M 1 16 Q 1 1 16 1 L ${W - 16} 1 Q ${W - 1} 1 ${W - 1} 16 L ${W - 1} 50 L 1 50 Z" fill="${theme.squares[0]}" opacity="0.6"/>
+  <line x1="1" y1="50" x2="${W - 1}" y2="50" stroke="${theme.border}" stroke-width="1.2"/>
 
-  <!-- Vertical git branch line -->
-  <line class="branch-line" x1="57" y1="${lineStartY}" x2="57" y2="${lineEndY}" stroke="${theme.squares[2]}" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Left Title -->
+  <rect class="hud-pulse" x="28" y="19" width="12" height="12" rx="3" fill="${dinoMain}"/>
+  <rect x="44" y="22" width="6" height="6" rx="1.5" fill="${cactusMain}"/>
+  <text x="60" y="30" font-size="13.5" font-weight="700" fill="${theme.text}">${hudTitle}</text>
 
-  <!-- Commit rows -->
-  ${rowsSvg}
+  <!-- Center Live Score + Combo Flash -->
+  <rect x="572" y="13" width="144" height="25" rx="6" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.2"/>
+  <text x="586" y="30" font-size="12.5" font-weight="700" fill="${theme.secondary}">SCORE</text>
+  ${scoreSvg.join('')}
+
+  <g class="sq combo-badge">
+    <rect x="730" y="13" width="112" height="25" rx="6" fill="${dinoMain}"/>
+    <text x="786" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">COMBO x4!</text>
+  </g>
+
+  <!-- Right HI-Score & Hearts -->
+  <text x="${W - 186}" y="30" text-anchor="end" font-size="12" fill="${theme.secondary}">HI 00999 · ${esc(playerName)}</text>
+  <rect x="${W - 168}" y="13" width="138" height="25" rx="6" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.2"/>
+  <rect x="${W - 156}" y="21" width="9" height="9" rx="2" fill="${dinoMain}"/>
+  <rect x="${W - 143}" y="21" width="9" height="9" rx="2" fill="${dinoMain}"/>
+  <rect x="${W - 130}" y="21" width="9" height="9" rx="2" fill="${dinoMain}"/>
+  <text x="${W - 42}" y="30" text-anchor="end" font-size="11.5" font-weight="700" fill="${theme.text}">x1.5 SPD</text>
+
+  <!-- Game Arena Frame -->
+  <rect x="33" y="59" width="1214" height="220" rx="10" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.2"/>
+
+  <!-- Clipped Scrolling Arena -->
+  <g clip-path="url(#dino-arena-clip)">
+    <!-- Subtle contribution-grid sky backdrop -->
+    <g>${skyDots.join('')}</g>
+
+    <!-- Day Sun / Night Moon & Stars -->
+    ${skyCelestial}
+
+    <!-- Drifting Pixel Clouds -->
+    <g class="cloud-1">
+      ${renderPixelSprite(cloudSprite, { x: 0, y: 80, px: 5.5, gap: 1, rx: 1.5, palette: cloudPalette })}
+      <rect x="13" y="80" width="24" height="5.5" rx="1.5" fill="${cloudHighlight}" opacity="0.6"/>
+    </g>
+    <g class="cloud-2">
+      ${renderPixelSprite(cloudSmallSprite, { x: 0, y: 112, px: 4.5, gap: 1, rx: 1.3, palette: cloudPalette })}
+    </g>
+
+    <!-- Ground Horizon Line + Scrolling Pebbles -->
+    <line x1="34" y1="${groundY}" x2="1246" y2="${groundY}" stroke="${theme.border}" stroke-width="2"/>
+    <g class="ground-track">
+      ${buildGroundTile(34)}
+      ${buildGroundTile(34 + groundTileW)}
+      ${buildGroundTile(34 + groundTileW * 2)}
+    </g>
+
+    <!-- Pixel Foot Dust Puffs behind Dino -->
+    <rect class="dust-p" x="${dinoX + 6}" y="${groundY - 7}" width="5.5" height="5.5" rx="1.4" fill="${theme.squares[2]}"/>
+    <rect class="dust-p2" x="${dinoX + 14}" y="${groundY - 5}" width="4.5" height="4.5" rx="1.2" fill="${theme.squares[1]}"/>
+
+    <!-- Obstacles -->
+    <g class="obs-1">${cactusSvg}</g>
+    <g class="obs-2">${bugSvg}</g>
+    <g class="obs-3">${birdSvg}</g>
+    <g class="obs-4">${bossSvg}</g>
+
+    <!-- Pixel T-Rex Dino -->
+    <g class="dino-rig">
+      ${dinoBodySvg}
+      <g class="dino-leg-a">${dinoLegASvg}</g>
+      <g class="dino-leg-b">${dinoLegBSvg}</g>
+    </g>
+
+    <!-- Floating Score Popups -->
+    ${popupSvg.join('')}
+  </g>
+
+  <!-- Bottom Control Bar -->
+  <g transform="translate(36, 290)">
+    <rect x="0" y="0" width="54" height="17" rx="4" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+    <text x="27" y="12" text-anchor="middle" font-size="9.5" font-weight="700" fill="${theme.secondary}">SPACE</text>
+    <text x="64" y="12" font-size="10.5" fill="${theme.secondary}">Jump</text>
+    <rect x="108" y="0" width="22" height="17" rx="4" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+    <text x="119" y="12" text-anchor="middle" font-size="9.5" font-weight="700" fill="${theme.secondary}">v</text>
+    <text x="138" y="12" font-size="10.5" fill="${theme.secondary}">Duck</text>
+  </g>
+  <text x="${W / 2}" y="302" text-anchor="middle" font-size="11.5" fill="${theme.secondary}">${footerHint}</text>
+
+  <!-- Obstacle Legend -->
+  <rect x="${W - 224}" y="293" width="10" height="10" rx="2.5" fill="${cactusMain}"/>
+  <text x="${W - 208}" y="302" font-size="10.5" fill="${theme.secondary}">Cactus</text>
+  <rect x="${W - 154}" y="293" width="10" height="10" rx="2.5" fill="${bugMain}"/>
+  <text x="${W - 138}" y="302" font-size="10.5" fill="${theme.secondary}">Bug</text>
+  <rect x="${W - 104}" y="293" width="10" height="10" rx="2.5" fill="${birdMain}"/>
+  <text x="${W - 88}" y="302" font-size="10.5" fill="${theme.secondary}">Bird</text>
   `;
 
   return assembleCardSvg({
     width: W,
     height: H,
-    title: 'About — git log graph',
+    title: 'Pixel Dino Runner Arcade Game',
     theme,
-    regularText: regularChars.join(' '),
-    boldText: boldChars.join(' '),
+    regularText: `HI 00999 · ${playerName} ${footerHint} Jump Duck Cactus Bug Bird`,
+    boldText: `${hudTitle} SCORE 0000 0100 0250 0400 0650 +100 +150 +250 DODGE! BUG 404 COMBO x4! x1.5 SPD SPACE v`,
     extraCss,
     body,
   });
@@ -570,7 +1138,7 @@ async function renderStatsCard(data, mode, theme) {
       // Active stacked blocks dropping in bottom-to-top
       for (let b = 0; b < blocks; b += 1) {
         const by = baseY - (b + 1) * pitchY + blockGap;
-        const ratio = blocks === 1 ? 1 : b / (maxBlocks - 1);
+        const ratio = b / (maxBlocks - 1);
         const shadeIdx = ratio < 0.25 ? 1 : ratio < 0.55 ? 2 : ratio < 0.85 ? 3 : 4;
         const delay = (0.2 + colIdx * 0.14 + b * 0.085).toFixed(3);
         parts.push(
@@ -856,8 +1424,8 @@ async function renderStreakCard(data, mode, theme) {
 
   const gridParts = [];
   const streakGlowParts = [];
-  const streakColor = mode === 'light' ? '#E1141A' : '#FF5A5E';
-  const streakStroke = mode === 'light' ? '#6E070B' : '#FFF1F0';
+  const streakColor = mode === 'light' ? '#0284C7' : '#38BDF8';
+  const streakStroke = mode === 'light' ? '#082F49' : '#E0F2FE';
 
   weeks.forEach((week, wIdx) => {
     const days = week.days || [];
@@ -1221,6 +1789,314 @@ async function renderProjectCard(project, index, mode, theme) {
 }
 
 // ============================================================================
+// CARD 7C: RECENT COMMITS ACROSS REPOSITORIES (full width, 1280 x 386)
+// ============================================================================
+async function renderCommitsCard(data, mode, theme) {
+  const W = 1280;
+  const commits = (data.recentCommits || []).slice(0, 5);
+  const rowGap = 58;
+  const startY = 74;
+  const H = Math.max(260, startY + Math.max(1, commits.length) * rowGap + 22);
+  const duration = 13;
+
+  const isDark = mode === 'dark';
+  const beamColor = isDark ? '#38BDF8' : '#0284C7';
+  const beamGlow = isDark ? '#2DD4BF' : '#6BBCEB';
+  const addColor = isDark ? '#2DD4BF' : '#0D9488';
+  const delColor = isDark ? '#FB7185' : '#E11D48';
+
+  const repoAccentList = isDark
+    ? ['#38BDF8', '#2DD4BF', '#818CF8', '#FBBF24', '#F472B6']
+    : ['#0284C7', '#0D9488', '#4F46E5', '#D97706', '#DB2777'];
+  const repoColorMap = new Map();
+  for (const c of commits) {
+    if (!repoColorMap.has(c.repo)) {
+      repoColorMap.set(c.repo, repoAccentList[repoColorMap.size % repoAccentList.length]);
+    }
+  }
+
+  const railX = 52;
+  const sideRailX = 72;
+  const yFirst = startY + 23;
+  const yLast = startY + Math.max(0, commits.length - 1) * rowGap + 23;
+  const railLen = Math.max(10, yLast - yFirst);
+  const hasSideArc = commits.length >= 3;
+  const sideArcD = hasSideArc
+    ? `M ${railX} ${yLast} L ${sideRailX - 6} ${yLast} Q ${sideRailX} ${yLast} ${sideRailX} ${yLast - 6} L ${sideRailX} ${yFirst + 12} Q ${sideRailX} ${yFirst + 4} ${sideRailX - 8} ${yFirst + 2} L ${railX} ${yFirst}`
+    : '';
+  const sideArcLen = hasSideArc ? railLen + 56 : 0;
+
+  const boldChars = ['RECENT COMMITS', 'LIVE', 'Sample data'];
+  const regularChars = ['$ git log --all --stat', `${repoColorMap.size} repos`];
+
+  const rowsSvg = commits
+    .map((c, idx) => {
+      const y = startY + idx * rowGap;
+      const cy = y + 23;
+      const isLatest = idx === 0;
+      const nodeDelay = (0.3 + idx * 0.36).toFixed(2);
+      const wipeDelay = (0.45 + idx * 0.36).toFixed(2);
+      const tailDelay = (0.9 + idx * 0.36).toFixed(2);
+
+      const repoColor = repoColorMap.get(c.repo) || beamColor;
+      const repoLabel = c.repo.length > 16 ? `${c.repo.slice(0, 14)}..` : c.repo;
+      const hash = (c.hash || '0000000').slice(0, 7);
+      const rawMsg = String(c.message || 'update').trim();
+      const msg = rawMsg.length > 54 ? `${rawMsg.slice(0, 51).trimEnd()}...` : rawMsg;
+      const addStr = `+${c.additions ?? 0}`;
+      const delStr = `-${c.deletions ?? 0}`;
+      const dateStr = formatMonthDay(c.date) || c.date || '';
+
+      boldChars.push(repoLabel, hash, addStr, delStr);
+      regularChars.push(msg, dateStr);
+
+      // 4-square proportional diffstat blocks (green for additions, red for deletions)
+      const totalChanges = (c.additions || 0) + (c.deletions || 0);
+      const greenSquares =
+        totalChanges <= 0
+          ? 2
+          : Math.max(
+              c.additions > 0 ? 1 : 0,
+              Math.min(c.deletions > 0 ? 3 : 4, Math.round((c.additions / totalChanges) * 4))
+            );
+      const diffBlocks = Array.from({ length: 4 }, (_, dIdx) => {
+        const dx = 1104 + dIdx * 11;
+        const fill = dIdx < greenSquares ? addColor : delColor;
+        const dDelay = (0.95 + idx * 0.36 + dIdx * 0.05).toFixed(2);
+        return `<rect class="sq cm-sq" style="animation-delay:${dDelay}s" x="${dx}" y="${y + 19}" width="8" height="8" rx="2" fill="${fill}"/>`;
+      }).join('');
+
+      const radarRings = isLatest
+        ? `<rect class="sq cm-rad1" x="${railX - 11}" y="${cy - 11}" width="22" height="22" rx="5.5" fill="none" stroke="${beamColor}" stroke-width="1.6"/>
+           <rect class="sq cm-rad2" x="${railX - 11}" y="${cy - 11}" width="22" height="22" rx="5.5" fill="none" stroke="${beamGlow}" stroke-width="1.2"/>`
+        : '';
+
+      return `
+      <g>
+        <!-- Timeline commit node -->
+        ${radarRings}
+        <rect class="sq cm-node" style="animation-delay:${nodeDelay}s" x="${railX - 7}" y="${cy - 7}" width="14" height="14" rx="3.5" fill="${
+          isLatest ? beamColor : repoColor
+        }" stroke="${theme.card}" stroke-width="2"/>
+
+        <!-- Row card background -->
+        <rect class="cm-card" style="animation-delay:${nodeDelay}s" x="92" y="${y}" width="1154" height="46" rx="9" fill="${
+          theme.squares[0]
+        }" fill-opacity="${isLatest ? '0.58' : '0.32'}" stroke="${
+          isLatest ? beamColor : theme.border
+        }" stroke-width="${isLatest ? '1.3' : '1'}"/>
+
+        <!-- Repo badge pill -->
+        <g class="cm-repo" style="animation-delay:${nodeDelay}s">
+          <rect x="104" y="${y + 10}" width="174" height="26" rx="6" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.1"/>
+          <rect x="114" y="${y + 18}" width="10" height="10" rx="2.5" fill="${repoColor}"/>
+          <text x="131" y="${y + 27}" font-size="12.5" font-weight="700" fill="${theme.text}">${esc(repoLabel)}</text>
+        </g>
+
+        <!-- Hash + Commit message unveiled by laser scan -->
+        <g clip-path="url(#cm-msg-clip)">
+          <g class="cm-text" style="animation-delay:${nodeDelay}s">
+            <text x="292" y="${y + 27}" font-size="13" font-weight="700" fill="${beamColor}">${esc(hash)}</text>
+            <text x="364" y="${y + 27}" font-size="13.5" fill="${theme.text}">${esc(msg)}</text>
+          </g>
+          <g class="cm-laser" style="animation-delay:${wipeDelay}s">
+            <rect x="290" y="${y + 5}" width="644" height="36" fill="${theme.card}"/>
+            <rect x="290" y="${y + 5}" width="644" height="36" fill="${theme.squares[0]}" fill-opacity="${
+              isLatest ? '0.58' : '0.32'
+            }"/>
+            <rect x="280" y="${y + 7}" width="10" height="32" rx="2" fill="${beamGlow}" opacity="0.25"/>
+            <rect x="286" y="${y + 7}" width="4" height="32" rx="1.5" fill="${beamColor}"/>
+            <rect x="288" y="${y + 17}" width="7" height="12" rx="2" fill="${beamColor}"/>
+          </g>
+        </g>
+
+        <!-- Diffstat (+add / -del + 4 squares) -->
+        <g class="cm-tail" style="animation-delay:${tailDelay}s">
+          <text x="1028" y="${y + 27}" text-anchor="end" font-size="12" font-weight="700" fill="${addColor}">${esc(addStr)}</text>
+          <text x="1090" y="${y + 27}" text-anchor="end" font-size="12" font-weight="700" fill="${delColor}">${esc(delStr)}</text>
+        </g>
+        ${diffBlocks}
+
+        <!-- Commit date pill -->
+        <g class="cm-tail" style="animation-delay:${tailDelay}s">
+          <rect x="1160" y="${y + 11}" width="74" height="24" rx="6" fill="${theme.card}" stroke="${theme.border}" stroke-width="1"/>
+          <text x="1197" y="${y + 27}" text-anchor="middle" font-size="11.5" fill="${theme.secondary}">${esc(dateStr)}</text>
+        </g>
+      </g>`;
+    })
+    .join('\n');
+
+  const extraCss = `
+    .cm-live { animation: cmLivePulse 1.4s ease-in-out infinite; }
+    @keyframes cmLivePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .cm-rail {
+      stroke-dasharray: ${railLen};
+      stroke-dashoffset: 0;
+      animation: cmDrawRail ${duration}s ease-in-out infinite;
+    }
+    @keyframes cmDrawRail {
+      0%, 2% { stroke-dashoffset: ${railLen}; opacity: 0.3; }
+      18%, 84% { stroke-dashoffset: 0; opacity: 1; }
+      91%, 100% { stroke-dashoffset: ${railLen}; opacity: 0.3; }
+    }
+
+    .cm-arc {
+      stroke-dasharray: ${sideArcLen};
+      stroke-dashoffset: 0;
+      animation: cmDrawArc ${duration}s ease-in-out infinite;
+    }
+    @keyframes cmDrawArc {
+      0%, 8% { stroke-dashoffset: ${sideArcLen}; opacity: 0; }
+      24%, 84% { stroke-dashoffset: 0; opacity: 0.55; }
+      91%, 100% { stroke-dashoffset: ${sideArcLen}; opacity: 0; }
+    }
+
+    .cm-node {
+      opacity: 1;
+      animation: cmNodePop ${duration}s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes cmNodePop {
+      0%, 2% { opacity: 0; transform: scale(0.2) rotate(-45deg); }
+      6% { opacity: 1; transform: scale(1.22) rotate(0deg); }
+      9%, 83% { opacity: 1; transform: scale(1) rotate(0deg); }
+      90%, 100% { opacity: 0; transform: scale(0.2) rotate(-45deg); }
+    }
+
+    .cm-rad1 { opacity: 0.5; animation: cmRadar ${duration}s ease-out infinite; }
+    .cm-rad2 { opacity: 0.25; animation: cmRadar ${duration}s ease-out 0.6s infinite; }
+    @keyframes cmRadar {
+      0%, 16% { opacity: 0; transform: scale(0.8); }
+      22% { opacity: 0.85; transform: scale(1); }
+      35% { opacity: 0; transform: scale(1.95); }
+      52% { opacity: 0; transform: scale(0.85); }
+      57% { opacity: 0.85; transform: scale(1); }
+      70%, 100% { opacity: 0; transform: scale(1.95); }
+    }
+
+    .cm-card, .cm-repo {
+      opacity: 1;
+      animation: cmSlideIn ${duration}s ease-out infinite;
+    }
+    @keyframes cmSlideIn {
+      0%, 2% { opacity: 0; transform: translateX(-10px); }
+      7%, 83% { opacity: 1; transform: translateX(0); }
+      90%, 100% { opacity: 0; transform: translateX(-10px); }
+    }
+
+    .cm-text {
+      opacity: 1;
+      animation: cmTextPresence ${duration}s linear infinite;
+    }
+    @keyframes cmTextPresence {
+      0%, 1.5% { opacity: 0; }
+      2.5%, 85% { opacity: 1; }
+      90%, 100% { opacity: 0; }
+    }
+
+    .cm-laser {
+      opacity: 0;
+      transform: translateX(650px);
+      animation: cmLaserSweep ${duration}s cubic-bezier(0.25, 0.85, 0.35, 1) infinite;
+    }
+    @keyframes cmLaserSweep {
+      0% { opacity: 1; transform: translateX(0px); }
+      8.5% { opacity: 1; transform: translateX(650px); }
+      9.5%, 84% { opacity: 0; transform: translateX(650px); }
+      89% { opacity: 1; transform: translateX(650px); }
+      95%, 100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    .cm-sq {
+      opacity: 1;
+      animation: cmSqPop ${duration}s ease-out infinite;
+    }
+    @keyframes cmSqPop {
+      0%, 2% { opacity: 0; transform: scale(0.2); }
+      6% { opacity: 1; transform: scale(1.18); }
+      9%, 83% { opacity: 1; transform: scale(1); }
+      90%, 100% { opacity: 0; transform: scale(0.2); }
+    }
+
+    .cm-tail {
+      opacity: 1;
+      animation: cmTailIn ${duration}s ease-out infinite;
+    }
+    @keyframes cmTailIn {
+      0%, 2% { opacity: 0; transform: translateX(8px); }
+      7%, 83% { opacity: 1; transform: translateX(0); }
+      90%, 100% { opacity: 0; transform: translateX(8px); }
+    }
+
+    .cm-pulse {
+      opacity: 0;
+      animation: cmPulseTravel ${duration}s ease-in-out infinite;
+    }
+    @keyframes cmPulseTravel {
+      0%, 24% { opacity: 0; transform: translate(${railX - 4}px, ${yFirst - 4}px) scale(0.5); }
+      28% { opacity: 1; transform: translate(${railX - 4}px, ${yFirst - 4}px) scale(1.15); }
+      46% { opacity: 1; transform: translate(${railX - 4}px, ${yLast - 4}px) scale(1); }
+      50% { opacity: 0; transform: translate(${railX - 4}px, ${yLast - 4}px) scale(0.4); }
+      54% { opacity: 0; transform: translate(${sideRailX - 4}px, ${yLast - 4}px) scale(0.5); }
+      58% { opacity: 1; transform: translate(${sideRailX - 4}px, ${yLast - 4}px) scale(1.05); }
+      74% { opacity: 1; transform: translate(${sideRailX - 4}px, ${yFirst + 6}px) scale(1); }
+      78% { opacity: 1; transform: translate(${railX - 4}px, ${yFirst - 4}px) scale(1.25); }
+      82%, 100% { opacity: 0; transform: translate(${railX - 4}px, ${yFirst - 4}px) scale(0.3); }
+    }
+  `;
+
+  const topRightBadge = data.isSample
+    ? renderSampleBadge({ x: W - 138, y: 15, theme })
+    : `<rect x="${W - 118}" y="14" width="88" height="24" rx="6" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.1"/>
+       <text x="${W - 74}" y="30" text-anchor="middle" font-size="11.5" fill="${theme.secondary}">${repoColorMap.size} repos</text>`;
+
+  const body = `
+  <defs>
+    <clipPath id="cm-msg-clip">
+      <rect x="286" y="64" width="654" height="${H - 72}"/>
+    </clipPath>
+  </defs>
+
+  <!-- Header bar -->
+  <path d="M 1 16 Q 1 1 16 1 L ${W - 16} 1 Q ${W - 1} 1 ${W - 1} 16 L ${W - 1} 52 L 1 52 Z" fill="${theme.squares[0]}" opacity="0.58"/>
+  <line x1="1" y1="52" x2="${W - 1}" y2="52" stroke="${theme.border}" stroke-width="1.2"/>
+  <rect x="28" y="21" width="11" height="11" rx="2.5" fill="${theme.squares[3]}"/>
+  <rect x="46" y="21" width="11" height="11" rx="2.5" fill="${theme.squares[2]}"/>
+  <rect x="64" y="21" width="11" height="11" rx="2.5" fill="${theme.squares[1]}"/>
+  <text x="92" y="31" font-size="14.5" font-weight="700" fill="${theme.text}">RECENT COMMITS</text>
+  <rect class="cm-live" x="234" y="21" width="8" height="8" rx="2" fill="${beamColor}"/>
+  <text x="248" y="30" font-size="11" font-weight="700" fill="${beamColor}">LIVE</text>
+  <text x="296" y="31" font-size="12" fill="${theme.secondary}">$ git log --all --stat</text>
+  ${topRightBadge}
+
+  <!-- Multi-repo git rail -->
+  ${
+    hasSideArc
+      ? `<path class="cm-arc" d="${sideArcD}" fill="none" stroke="${theme.squares[2]}" stroke-width="2" stroke-linecap="round"/>`
+      : ''
+  }
+  <line class="cm-rail" x1="${railX}" y1="${yFirst}" x2="${railX}" y2="${yLast}" stroke="${beamColor}" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Commit rows -->
+  ${rowsSvg}
+
+  <!-- Traveling energy pulse packet -->
+  <rect class="cm-pulse" x="0" y="0" width="8" height="8" rx="2" fill="${beamColor}" stroke="${theme.card}" stroke-width="1.4"/>
+  `;
+
+  return assembleCardSvg({
+    width: W,
+    height: H,
+    title: 'Recent Commits Across Repositories',
+    theme,
+    regularText: regularChars.join(' '),
+    boldText: boldChars.join(' '),
+    extraCss,
+    body,
+  });
+}
+
+// ============================================================================
 // CARD 8: LINK BUTTONS (4 small cards, 300 x 108 each)
 // ============================================================================
 async function renderLinkCard(link, index, mode, theme) {
@@ -1290,18 +2166,29 @@ async function renderLinkCard(link, index, mode, theme) {
 }
 
 // ============================================================================
-// CARD 9: FOOTER (1280 x 116)
+// CARD 9: FOOTER (1280 x 168 — git push bar + animated typing outro lines)
 // ============================================================================
-async function renderFooterCard(mode, theme) {
+async function renderFooterCard(config, mode, theme) {
   const W = 1280;
-  const H = 116;
+  const H = 168;
   const duration = 11;
+  const outroDur = 12;
   const cmdText = '$ git push origin main';
   const doneText = 'Everything up-to-date';
+  const outroLines =
+    Array.isArray(config.outroLines) && config.outroLines.length > 0
+      ? config.outroLines.slice(0, 3)
+      : [
+          'Thanks for visiting!',
+          'Shoot me a message on Telegram!',
+          "I'm always down to collab :)",
+        ];
+
+  const accent = mode === 'light' ? theme.squares[3] : theme.squares[4];
 
   const count = 26;
   const startX = 336;
-  const y = 50;
+  const y = 38;
   const sq = 16;
   const pitch = 21;
 
@@ -1320,6 +2207,77 @@ async function renderFooterCard(mode, theme) {
   }
 
   const doneDelay = (0.35 + count * 0.08 + 0.15).toFixed(2);
+
+  // Build 3-line cycling centered outro typing animation WITH trailing icons
+  const outroCssParts = [];
+  const outroSvgParts = [];
+  const slicePct = 100 / outroLines.length;
+  const goldHi = mode === 'light' ? '#F59E0B' : '#FBBF24';
+  const tealAcc = mode === 'light' ? '#0D9488' : '#2DD4BF';
+
+  const buildOutroIcon = (idx, ix) => {
+    if (idx === 0) {
+      // Peace/V hand pixel icon after "Thanks for visiting!"
+      return `
+        <g transform="translate(${ix}, 114)">
+          <rect x="3" y="0" width="4" height="9" rx="1.2" fill="${goldHi}"/>
+          <rect x="10" y="0" width="4" height="9" rx="1.2" fill="${goldHi}"/>
+          <rect x="2" y="9" width="13" height="9" rx="2.5" fill="${goldHi}"/>
+          <rect x="5" y="11" width="4" height="4" rx="1" fill="#FEF3C7" opacity="0.65"/>
+        </g>`;
+    }
+    if (idx === 1) {
+      // Telegram logo icon right after "Shoot me a message on Telegram!"
+      return renderIconSvg('telegram', { x: ix, y: 114, size: 19, color: accent });
+    }
+    // Sparkle/collab icon right after "I'm always down to collab :)"
+    return `
+      <g transform="translate(${ix}, 115)">
+        <rect x="6" y="0" width="4.5" height="4.5" rx="1.2" fill="${goldHi}"/>
+        <rect x="6" y="13" width="4.5" height="4.5" rx="1.2" fill="${goldHi}"/>
+        <rect x="0" y="6.5" width="4.5" height="4.5" rx="1.2" fill="${tealAcc}"/>
+        <rect x="12" y="6.5" width="4.5" height="4.5" rx="1.2" fill="${tealAcc}"/>
+        <rect x="5" y="5.5" width="6.5" height="6.5" rx="1.6" fill="${accent}"/>
+      </g>`;
+  };
+
+  outroLines.forEach((line, idx) => {
+    const s = Number((idx * slicePct).toFixed(2));
+    const inEnd = Number((s + slicePct * 0.3).toFixed(2));
+    const holdEnd = Number((s + slicePct * 0.82).toFixed(2));
+    const e = Number(((idx + 1) * slicePct - 1.2).toFixed(2));
+    const textW = Math.round(line.length * 11.1);
+    const totalW = textW + 30;
+    const startTextX = Math.round((W - totalW) / 2);
+    const iconX = startTextX + textW + 10;
+    const clearDist = totalW + 12;
+
+    outroCssParts.push(`
+      .out-${idx} { opacity: ${idx === 0 ? 1 : 0}; animation: outVis${idx} ${outroDur}s linear infinite; }
+      @keyframes outVis${idx} {
+        0%, ${Math.max(0, s - 0.5).toFixed(2)}% { opacity: ${idx === 0 ? 1 : 0}; }
+        ${s}%, ${e}% { opacity: 1; }
+        ${Math.min(100, e + 0.8).toFixed(2)}%, 100% { opacity: 0; }
+      }
+      .out-sh-${idx} { transform: translateX(${clearDist}px); animation: outType${idx} ${outroDur}s steps(${Math.max(12, line.length + 2)}, end) infinite; }
+      @keyframes outType${idx} {
+        0%, ${s}% { transform: translateX(0px); }
+        ${inEnd}%, ${holdEnd}% { transform: translateX(${clearDist}px); }
+        ${e}%, 100% { transform: translateX(0px); }
+      }
+    `);
+
+    outroSvgParts.push(`
+      <g class="out-${idx}">
+        <text x="${startTextX}" y="132" font-size="18.5" font-weight="700" fill="${accent}">${esc(line)}</text>
+        ${buildOutroIcon(idx, iconX)}
+        <g class="out-sh-${idx}">
+          <rect x="${startTextX - 4}" y="108" width="${totalW + 24}" height="34" fill="${theme.card}"/>
+          <rect class="out-cur" x="${startTextX - 4}" y="114" width="9" height="19" rx="2.2" fill="${accent}"/>
+        </g>
+      </g>
+    `);
+  });
 
   const extraCss = `
     .f-sq {
@@ -1341,32 +2299,52 @@ async function renderFooterCard(mode, theme) {
       7%, 80% { opacity: 1; transform: translateX(0); }
       87%, 100% { opacity: 0; transform: translateX(-8px); }
     }
+    .out-cur { opacity: 0; animation: outCurBlink 0.9s steps(2, start) infinite; }
+    @keyframes outCurBlink { 0%, 49% { opacity: 0.95; } 50%, 100% { opacity: 0.15; } }
+    ${outroCssParts.join('\n    ')}
   `;
 
   const body = `
-  <!-- Left command prompt -->
-  <rect x="34" y="52" width="12" height="12" rx="3" fill="${theme.squares[3]}"/>
-  <text x="58" y="63" font-size="15.5" font-weight="700" fill="${theme.text}">${esc(cmdText)}</text>
+  <defs>
+    <clipPath id="footer-outro-clip">
+      <rect x="140" y="102" width="1000" height="46"/>
+    </clipPath>
+  </defs>
 
-  <!-- Center filling bar of squares -->
+  <!-- Top Row: git push origin main + filling square bar + Everything up-to-date -->
+  <rect x="34" y="40" width="12" height="12" rx="3" fill="${theme.squares[3]}"/>
+  <text x="58" y="51" font-size="15.5" font-weight="700" fill="${theme.text}">${esc(cmdText)}</text>
+
   <g>${barParts.join('')}</g>
 
-  <!-- Right completion message -->
   <g class="f-done">
-    <rect x="916" y="42" width="328" height="32" rx="8" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.2"/>
-    <rect x="932" y="52" width="12" height="12" rx="3" fill="${theme.squares[3]}"/>
-    <path d="M934.8 58.2l2.1 2.1 4.4-4.4" fill="none" stroke="${theme.card}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="954" y="63" font-size="15" font-weight="700" fill="${theme.text}">${esc(doneText)}</text>
+    <rect x="916" y="30" width="328" height="32" rx="8" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.2"/>
+    <rect x="932" y="40" width="12" height="12" rx="3" fill="${theme.squares[3]}"/>
+    <path d="M934.8 46.2l2.1 2.1 4.4-4.4" fill="none" stroke="${theme.card}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="954" y="51" font-size="15" font-weight="700" fill="${theme.text}">${esc(doneText)}</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="34" y1="84" x2="${W - 34}" y2="84" stroke="${theme.border}" stroke-width="1.2"/>
+
+  <!-- Bottom Row: Cycling animated outro lines -->
+  <rect x="110" y="121" width="9" height="9" rx="2.2" fill="${theme.squares[2]}"/>
+  <rect x="124" y="121" width="9" height="9" rx="2.2" fill="${accent}"/>
+  <rect x="${W - 133}" y="121" width="9" height="9" rx="2.2" fill="${accent}"/>
+  <rect x="${W - 119}" y="121" width="9" height="9" rx="2.2" fill="${theme.squares[2]}"/>
+
+  <g clip-path="url(#footer-outro-clip)">
+    ${outroSvgParts.join('')}
   </g>
   `;
 
   return assembleCardSvg({
     width: W,
     height: H,
-    title: 'git push origin main — Everything up-to-date',
+    title: 'git push origin main — Thanks for visiting!',
     theme,
     regularText: '',
-    boldText: `${cmdText} ${doneText}`,
+    boldText: `${cmdText} ${doneText} ${outroLines.join(' ')}`,
     extraCss,
     body,
     radius: 14,
@@ -1419,7 +2397,7 @@ function buildReadme(config) {
 </p>
 
 <p align="center">
-  ${pictureTag('about', `About ${fullName} — git log timeline`, '100%')}
+  ${pictureTag('about', `${fullName} — Pixel Dino Runner arcade game`, '100%')}
 </p>
 
 <p align="center">
@@ -1441,6 +2419,10 @@ function buildReadme(config) {
 </p>
 
 ${projectPairs.join('\n\n')}
+
+<p align="center">
+  ${pictureTag('commits', `${config.username} recent commit history across repositories`, '100%')}
+</p>
 
 <p align="center">${linkRow}</p>
 
@@ -1496,8 +2478,9 @@ async function main() {
         `project-${idx}`,
         () => renderProjectCard(proj, idx, mode, theme),
       ]),
+      ['commits', () => renderCommitsCard(data, mode, theme)],
       ...links.map((link, idx) => [`link-${idx}`, () => renderLinkCard(link, idx, mode, theme)]),
-      ['footer', () => renderFooterCard(mode, theme)],
+      ['footer', () => renderFooterCard(config, mode, theme)],
     ];
 
     for (const [name, fn] of jobs) {

@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="386" viewBox="0 0 1280 386" role="img" aria-label="Recent Commits Across Repositories">
+  <title>Recent Commits Across Repositories</title>
+  <style><![CDATA[
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,d09GMgABAAAAABS0ABAAAAAALngAABRUAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGkAbHhyWQgZgP1NUQVReAIFCEQgKtkCrVguBNAABNgIkA4JkBCAFhD4HIAwHG0Ank3HMBDYOjBGs8WT/VQJPIqS3BS8s1nqdB8SRcz/oWfH/H5qwAI8APg9HSDzaS14mziTO1/RCCNJaR7XVoACLNkKSWR7I831pbV/QEu9mG+0KVs2NIlCBgX/+QkNJ0v48bav3B1QYEF1kWVcRaTGpFGaGEEHXcZRwDARjxbVqL8OL1PPavfWqvejyItvtfwCBgATP3/s5p2zp2pttinCANhjA6HLAQiEJBTCxLpT+/v0Dp6N90cADkvK9f7q+31iW7HL+TIlYtq5yoEgHQHZrD4AVw/NF5+7/dJbtfMm6Nz4/3ZMvwFArQN0BNm2qmdGubFkekxbktY+WUG99RMYnB4hLgkprh8AbYCgaqACrFG2KNkVRRcdwDqxH8s5lubyE3rRMrNuJUQopmlN5fPY9F4AVAA0eBIcICSEiIkixYoiYGCKxE7JLKaScHIKABRkZtA8fezxcwHwIFHt4rfvja2ImnYmUQT1z6OBaYsUxIzFvnTNkYqL4ZwfrKIuTQyQpzbj4OiaADmgVECpSYqdSMpWU1HSq1apnJLaCHZzgAT+QEIAQNEEzxKAV2qAdOiCpgg9KF67n341ch+pbpZSPs3sP3m3wBrwK63ilMaFHgLahn6A1aBk6Iqoi/0GweuQXuAleBS6DzjkXMZGyfMlsGfAkcAM/8unAUeGFsAtTGJf7R3/VSz2qKHvtaaJ1XVpP1t3nSytSbqL0cSlKnH/lN/liPpxX5VoelVNJJ5X6LItH45pIhDcUIYLffOFVt+ACQHgxlwBZHbYKRwMVBEpdmcmHSZU4uXJTzfPR4MyNwzizDjDeqXPvmA2YFErPxlb2FD2Q76SaAdzwuVwEU6Pe4NVwUcwURDgA0IoTagoCQDtFILeR0+p+CazlhQXKKFdeV4sA3GyR0jjbega8/HxAUNiDl8+XmX178PI1O1JQtCyvgaUYLoEY+Fpo8RNVeDksL77uatFZmIIQyWViM0qoCi/Ux9DipZ/knnFHYOaUMnhaiqrDMxrJbGxpvaCJpFIHL/0XMRksSN+oqGvn6XYItEfOo1TEDnUnTt08fVo4aRTjF9c6EeqGEACfOcJb6nTsBNAYZGLxj5hAriXuNbMHcYSJpoVjFYMIo84Nji/XCVv8VmkEA8GNF8+WS+xz4YIdCzja8ydwAwMzva3UvxiRnnU7dGa8xW4bW1QUNJGuUNluQFgVcYVDvkPIQy5Y8MIWDjwQuGBOLDxJBLI/fCbsE8snoIHlZQlY1ctwTXdqGLrca4iYs5wvGAgGvMDIjvM1YFMU0Slo0w95sJAIFV7AZe7qus3mGLqT9ydizWnXbP5Sh2jK5XBSERqijXX6WVjoQiehysb6zKIbiuJ7BwA9Dqb20gqQf4BeKKAdvEduYK2JS4jy5z8zAFrKsD3ugdxtqtZc+hIVCYFQOtOt0plxjtrG6jOmiTSsVlRHQ9vKSyEqbKyuI0q8Tq4NIMfBqfOxByIlgwoCt4nkDH22OmIv7uBFLwrluMKWez8ZCGXblbnM0lXSbjiXgNpmNI9BwKqPgRmHGY9PCoJiUNjlzwclsyStUuzQWxRjCFT6hUIIIpxTsu1qCSsnVCqIT5l1wo4FszRLT9ziY9ackJ2C6OSxccIL1Q1bLJPUy3eUUZ189Kk5AVDM4DC703RNgSPDzkoPjLA2BXAbCwW6oQgLSohPaGrgNNYP+j7e0ijDlSZhAUIzHxGHYT4fV+QbJQsDXt/ida8L+X4XwcPiw0Ledk5yknSDxIU1cw010NT8JM08nHFM7VZ9xDNGOCEqRgXMTyw5TfR+5lOLxLseN1NxtjyAvem7AcTungQ9MAcCYIAPxAwIfM+iOwB4mMJC+994PeBMUXcM6N2PLwB2mVsAFPIgCA8GQIIDQAN7/WpkDgFALmXGUBEgOlIul2BR7ITMARQuOtuPvVdhGD1g9KF5CucQm6gKct00pKLATfvd1KhmYGHj4EYKadKqQ0LOwgxQUKtSx6gGFwSDLZhgxlj0omzw0E9+9ENw6GEPSgQcFqGwQgRZFZ1OqFLDq6sXZmZgVM1Er4FODQTN2QKx6/XfBuAEwDsBgj0AzwOYAwAAgMGgd459qzH6Dyt1Zb6ugnA2N6zm3OdPvTTO/K2uwsWVjwcb5gx1dzxTMBe0dGwAeJEFX4mqyK8o4tcXVgh2ieSldxkuqRTtwotqpGJRaecQSetLxIXOU4h8hZovFVaIuKqoqTJFXhmXm17CzQ8VZEzwCtxuQmEBt84cGG8ZDglnK1fD42kdOEPJ8UhysiI7ktRsjfgDEr/tqQqhYBqT4sSMw93/ZJ3/KhHkYfW9CXnMawNPYPXLnAsfwRHWpEAQtmx2+bO1Y323axmrR8nl193I+2EACYOeEVqGkKa6lr1m5F5MFScFIXkd/1ZlCh+79bbe3ArR402XjEkg+MoKZttSCWzReaIrYaPIDbcF0VZnvNFjbgj6MHrvnXvxt7xbMGETtQYg4AuntwpwfQclzpJ9zXRh4cSePGbTpdU4CIbICGqOLTllk3VqtPRCLsX7pqdEuQCseRQZ/YRvBQlGSFjqoWsTCJv6t2LeXSNXoSAojIA9SZZ9IgDBLDtHxshLtXZJK8lLgaaravZlFHkgSiCbeHBiRwqYdFAHQDoA1ifvOhMISLcTpcdehXH/ZsqFVLf8S+/k2xTP/HhYxgp13daAKUw8z5cRp2RWro281Kcl3BawI0Dq5Pg01vq+1uSCCxeEtzVPlwxAfyl+USgGxVKQkcJE0hkwOB08jwlodpRjNWW/2vKDbxl+q7jASs0zNR8H5ST8csrHZjgtoccYCGHD8YogIL/+hcTqW7mOvHMzaV6SmXJDnL1iTQaxQ+NeJ7i1FLsuzwV4d1QtleJbA9inSO4PTgjGs65hDLZ0+nRLqjvSN4l+jfznbIbSzphWD6r/YXrMezrhAg8COojAF/kMGnkEQCP7sDIbyy1tN0aWh90j/TaPNkvObXZvBKFzJjGgfPaSdP5G9j1bepX7ryqRtI+Cj5m7LiLvMwKdx+/m7Lwg+lydjJuH9ZubZCX5mhvvdNfV13n4mvwyR5AU/gzABEiweGN8c8SewvHZpa4rCY+/Vo2lm6E4TzXG7K0wgpanGuNI03KCQebPSBFWwskIgOWdQSku7t9hRlQYkaRQMpoU6nA6J8IoibUzczyu01Kqojrap54HCpg9zTT/9Kq4qUuBThHUXoXg9E9SlU9ZPrUurOPjZsX5OJ/0ezlNwWHRhnkzNyE4fwxxqlb7QY9AmweC7rMLbBtZJ6Cnrj3FgDTBebO/+iCGkjz/xMtedauyaJYmszxP/Rt2xopTmemPIpBMSViFkvojc/6FdHFArEsI7HJp58nxsW63VCjuFE4wOjI3Ng5z8ZERjqw8M+OHPWxzOBz293jKZ6wItfEsJ5NG6bDEMmhk47jVDP/7RCe8uMjueUejtTGgScVP/V3WMhXZW3MgHcRdwm5oZNT6gy4RjZi19+G4S4zf0k87iBb4lqRr+Jp83OfcajKpG167ll+Ptgf+J+7/jxseeb/0IAs/3D86tCMuk8kjbevZSvbamoZtzkxAHXBmuwmasm0DVLSZUpPVSxmAwa0NJvaJvl3PiTFg4FP9JmsfGaWsvWiIotJmSy/J+gjK46FIX8xHBdT/PyLgY89nfriBsPSlzTC7xZ4SZaBlayH27c1yI7F9dtM3C1spfl3eJH8OH3XMj6UXxsL84YKZvGkTH3q2PiEzVluvP9qSI0vW/KOn2ebtJ5/iDITdnkDIeQoY+JFhg6OrkHVE/QF/uNFR10Den5VHpfS+Zo81kTaS/bOjkGLthNfjJhzmegP5wkBlRNo2HvU6ugZN8MN97/Qe/uNjO1J2e3HqscN+7L7/HfiXnxxItbQOJOPXOSxPOk2knmJ54dmOZHo803lYKlf0g7cnZA8T7X7znmvqTbUNn0GMH2yP+CXiHLvFrqMjJBIf0xzoGBhPH+jDoaZaXWSAWCX27XIQId+qj+VNyZpsu65Stt7sI6dnh7AkqyGcTk+I8l3gC2mnk3CpWSy5+Q6AgM8MjvcdSA+MdwTbm30SCTpind1ic2KJvz2ibXX66UgVczpYHWr5ZL/F2uefJKy9XYSEb3YvkUnYSDLYaP1tkOUF5+gqSksSIV8jGSIr8uC9S9eZ9TTZHo0cYA5UCivSHzMfXwrrtzM31wzpw2hALPK2hQLxzETfXF9mPB5oC3lFO3Jd7igbb9donIs55FNyhO+/Us8Wu5kr0ZCt4VBHZig1w454fITdSYSIPogzjx13HcN9/R4GFo1N2qqQ4ft7mBK/KqG4mQFK10aJ32rIq2kwBXxX1lQ1aGuszlbiio6Dqidk5Z+pNiIH1Z/JZJuqDejRsfaNHzQEOmsLqPQqCecKaWyyJs4jV6SrTbZ5SJI4lyBJj5vqkCoL3bdn8kmZSLAjO5Y+4K/rpk3OQEeeO5f+dBFZJdzhcpBIkIUDty/g3dqbgx39fenMGLPwz/HKn/ND8CHfs53UpXI7ZURXC9uSHB7rVbK7SV/Q7crGSysrcDKqohjbQ9bV2Nwa9VdvNgvowj2RcLSX7tMfe7r5MrZru1pn+VynOvqqZkGqkI5FWvoTWRhp2hMLBS5mLr6Yvfg95r2A37vKQA0/PT2V6WP7fP6gw0kEfUMjmdkp+PEubc/+6XWZkZCdvTDdHXhDLT+Qtdr6SYKypWM7EMyE+0pTBGnrX51q8UZaGonGSKvjGp4fypGsHMrLd1KGgGWebHzivMGNww4/5QoGeno++O50S19dIxVyE5EmP4tIZ/+gJUD17wwew0fuj7befk8rAwo+lV2XPdjGYLDRF2hyW6u3L+CLsZs365nj2UfvFwzOT/db/fbeAStU87umu/mtbHTb4fcFfE0+9RFXrT3Ccs87hqnGfpHdY4ja/CnITgw0Zaan4B7uyZIx9sGnUv8dC/e9GDPXkhXVnpTDMBxqco3sdYfCI+7gEZoc8txHd+qEvURrZzgsnICJwEMsBtV6aYW5InR4S4KNdie9dHPlcyf1WPADK9Jxc/n55oXv7JJr3wiHvPGSfeaPzh98x4+XDrV83XPaqhd0uheqtM/BxuVt9uOOtUPthdq3Vaq3tbqng0s+rT044AGvPr9pJqJhj4cnSR4ZPzI8bHWmKZeB7bTN5LyvlO0oY1te8VHToLgMNnubTLbWR63Euzrlb3g4WVnB0CTDT1/0bYC6ZW5XOpXeNXcLE/h3+elwapvAy47/pnR8S2hutbc+Imjs1vH69oL2+vFHoEPzVJzMqJ/KkhN9OByY698FR20jb92vsQ7RcanlhrS8RfDZ4hmqS19Y2cxGLjtpvFsa3+7ttBzZttlqPrKP2YaZxS5C1Mukdutm2xbZdmzHe6Qnjl+zs5srDxqA05Q0QQO6UbCymlnFV6Bunr6cXpMEiPrBB+g0gOyg76Y9U44lz5i7W8kHVrvZR18svJj+XfO82ZccICcNlCPIU2ZxA3n3Fbb+0hzFGrU3au7Vau7TlEu196prGzJB96J7b7L7bPRxrJ3+lzVdP/VLnaVbCD+yCKsDa8dT1o7bf/qifvn18ltBIiwyFMLrh9wU0JzJUqh8E90XVIpLXaXinQbO9UFHrRN99Aeo/mj2Pn+Xcpa6blHXu67FdHhPx4+x7lfGiR5PfNrxvQWjIyjOmm5M5F99xPCs6OzejoITvMczBQN7oZ014E/+dcSxQg1mZF+Sd/zrBd3G44uXfbunufDOvFqrP3w3dBJJ2wV64fSxMp5tjb3xzUHAiJr4zSfVhFRngD3iIH1wEW7863+SfnKRZ19mAH5VPfCD7uJA8MHIPd+MPrX9BP3E09tgLlZ/o/2maq78Qv9irjyM/0L3pQ60qp9w7v7q6r3qw+nDLIdZg2uA4yP1lAn6FBDr64fgJYndab39Dt2o1XJmc/r3gG1aSZ9NP0SzUzHJ8tLokmS54d0dzqac045/ZHJ3uOx7/381xwl2Pf7YbT2STMHVzdL20WiGTj4Wm9FA3hAK4nft2e0cPfLMtuXhQ7SFHkaqdau1XdU8587YvS9yVgdezdfar6ugarxmSi8ZvPFN1rbKuy+TuY/3/OflP26//uUD71Yfsez5KGPllUMKb9xbpyNC6oaa05fvxsoUSXme+MUripAGakdle4WcUSoZeUU7YJdKAORLbp9yoIq+/nMf0N+y+U5TfNcKl0xN/QsCNbds/gkArkEF1twvs7WTSN99FQTC37uubrnl+dAAQFejNyqw6q8m2Yb8tNSo6HlkLJWmyYqwYA2HOzL0QkAPgPNne/kYEAfYXfGrCbY/+WMGl0xnKVSeGq/IbdM4PZPoQ+CxssMacgu1esxmh859Icc3fArvUf9UglaONk5VH47Ova8KAoA97yvfuvZlkfcnj8P5CgC8+/Gqizr1Pr/8y1/XvPap+iR8jBkGQOB2OtkjJ3hUYij/zehaGywbZoEeGIQUzPIW5BEVJ4fdcQHe00tNA7ma4j06fNKV21Fxug8RCPP4OA9SwDv8SgEnc/UnxPg9YcLp6A88rPj/e8nhA3otOZ3F8Ao8E10B/+x/6Tn0der/OcxQis6a4KmkFYTii+NxNZ428BDicWry/+3v4NfoxcPJvwFECypt3KjhXXcA+PxnA4AAdDkHz6Z8/tfkwAAILPcbouYDwP3+ut8LkXlvL4zIi3txeJ27F1ed4b3ylGnZM18N1UEQgJDUxaVIoqI9Cf8mF8MBFHwyaVzGhGZzMsbkDEgakrPXiDlRQ+ZQZmTkTJjVatKESfUYQ/aaNyZjRsKQGbNyqh+NglkDMxOTeVxxfywKFwPD40zquyLO84dKd2gEZGzKfjMpslBNI6YVOlcwVEbIadpMOzRqyIBpmjQPY2RtzmiZekri6k+Z5WZgsFdOmTsvq8EA76dncHBGDel2VeN4O3XzEDMQjP/FoRP1PgMAAAA=) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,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) format('woff2');}
+    svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sq { transform-box: fill-box; transform-origin: center; }
+    
+    .cm-live { animation: cmLivePulse 1.4s ease-in-out infinite; }
+    @keyframes cmLivePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .cm-rail {
+      stroke-dasharray: 232;
+      stroke-dashoffset: 0;
+      animation: cmDrawRail 13s ease-in-out infinite;
+    }
+    @keyframes cmDrawRail {
+      0%, 2% { stroke-dashoffset: 232; opacity: 0.3; }
+      18%, 84% { stroke-dashoffset: 0; opacity: 1; }
+      91%, 100% { stroke-dashoffset: 232; opacity: 0.3; }
+    }
+
+    .cm-arc {
+      stroke-dasharray: 288;
+      stroke-dashoffset: 0;
+      animation: cmDrawArc 13s ease-in-out infinite;
+    }
+    @keyframes cmDrawArc {
+      0%, 8% { stroke-dashoffset: 288; opacity: 0; }
+      24%, 84% { stroke-dashoffset: 0; opacity: 0.55; }
+      91%, 100% { stroke-dashoffset: 288; opacity: 0; }
+    }
+
+    .cm-node {
+      opacity: 1;
+      animation: cmNodePop 13s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes cmNodePop {
+      0%, 2% { opacity: 0; transform: scale(0.2) rotate(-45deg); }
+      6% { opacity: 1; transform: scale(1.22) rotate(0deg); }
+      9%, 83% { opacity: 1; transform: scale(1) rotate(0deg); }
+      90%, 100% { opacity: 0; transform: scale(0.2) rotate(-45deg); }
+    }
+
+    .cm-rad1 { opacity: 0.5; animation: cmRadar 13s ease-out infinite; }
+    .cm-rad2 { opacity: 0.25; animation: cmRadar 13s ease-out 0.6s infinite; }
+    @keyframes cmRadar {
+      0%, 16% { opacity: 0; transform: scale(0.8); }
+      22% { opacity: 0.85; transform: scale(1); }
+      35% { opacity: 0; transform: scale(1.95); }
+      52% { opacity: 0; transform: scale(0.85); }
+      57% { opacity: 0.85; transform: scale(1); }
+      70%, 100% { opacity: 0; transform: scale(1.95); }
+    }
+
+    .cm-card, .cm-repo {
+      opacity: 1;
+      animation: cmSlideIn 13s ease-out infinite;
+    }
+    @keyframes cmSlideIn {
+      0%, 2% { opacity: 0; transform: translateX(-10px); }
+      7%, 83% { opacity: 1; transform: translateX(0); }
+      90%, 100% { opacity: 0; transform: translateX(-10px); }
+    }
+
+    .cm-text {
+      opacity: 1;
+      animation: cmTextPresence 13s linear infinite;
+    }
+    @keyframes cmTextPresence {
+      0%, 1.5% { opacity: 0; }
+      2.5%, 85% { opacity: 1; }
+      90%, 100% { opacity: 0; }
+    }
+
+    .cm-laser {
+      opacity: 0;
+      transform: translateX(650px);
+      animation: cmLaserSweep 13s cubic-bezier(0.25, 0.85, 0.35, 1) infinite;
+    }
+    @keyframes cmLaserSweep {
+      0% { opacity: 1; transform: translateX(0px); }
+      8.5% { opacity: 1; transform: translateX(650px); }
+      9.5%, 84% { opacity: 0; transform: translateX(650px); }
+      89% { opacity: 1; transform: translateX(650px); }
+      95%, 100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    .cm-sq {
+      opacity: 1;
+      animation: cmSqPop 13s ease-out infinite;
+    }
+    @keyframes cmSqPop {
+      0%, 2% { opacity: 0; transform: scale(0.2); }
+      6% { opacity: 1; transform: scale(1.18); }
+      9%, 83% { opacity: 1; transform: scale(1); }
+      90%, 100% { opacity: 0; transform: scale(0.2); }
+    }
+
+    .cm-tail {
+      opacity: 1;
+      animation: cmTailIn 13s ease-out infinite;
+    }
+    @keyframes cmTailIn {
+      0%, 2% { opacity: 0; transform: translateX(8px); }
+      7%, 83% { opacity: 1; transform: translateX(0); }
+      90%, 100% { opacity: 0; transform: translateX(8px); }
+    }
+
+    .cm-pulse {
+      opacity: 0;
+      animation: cmPulseTravel 13s ease-in-out infinite;
+    }
+    @keyframes cmPulseTravel {
+      0%, 24% { opacity: 0; transform: translate(48px, 93px) scale(0.5); }
+      28% { opacity: 1; transform: translate(48px, 93px) scale(1.15); }
+      46% { opacity: 1; transform: translate(48px, 325px) scale(1); }
+      50% { opacity: 0; transform: translate(48px, 325px) scale(0.4); }
+      54% { opacity: 0; transform: translate(68px, 325px) scale(0.5); }
+      58% { opacity: 1; transform: translate(68px, 325px) scale(1.05); }
+      74% { opacity: 1; transform: translate(68px, 103px) scale(1); }
+      78% { opacity: 1; transform: translate(48px, 93px) scale(1.25); }
+      82%, 100% { opacity: 0; transform: translate(48px, 93px) scale(0.3); }
+    }
+  
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  ]]></style>
+  <rect x="0.75" y="0.75" width="1278.5" height="384.5" rx="16" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1.5"/>
+  
+  <defs>
+    <clipPath id="cm-msg-clip">
+      <rect x="286" y="64" width="654" height="314"/>
+    </clipPath>
+  </defs>
+
+  <!-- Header bar -->
+  <path d="M 1 16 Q 1 1 16 1 L 1264 1 Q 1279 1 1279 16 L 1279 52 L 1 52 Z" fill="#E2EEF7" opacity="0.58"/>
+  <line x1="1" y1="52" x2="1279" y2="52" stroke="#D3E3F0" stroke-width="1.2"/>
+  <rect x="28" y="21" width="11" height="11" rx="2.5" fill="#0284C7"/>
+  <rect x="46" y="21" width="11" height="11" rx="2.5" fill="#6BBCEB"/>
+  <rect x="64" y="21" width="11" height="11" rx="2.5" fill="#B8DCF4"/>
+  <text x="92" y="31" font-size="14.5" font-weight="700" fill="#0F1E2E">RECENT COMMITS</text>
+  <rect class="cm-live" x="234" y="21" width="8" height="8" rx="2" fill="#0284C7"/>
+  <text x="248" y="30" font-size="11" font-weight="700" fill="#0284C7">LIVE</text>
+  <text x="296" y="31" font-size="12" fill="#546E82">$ git log --all --stat</text>
+  <rect x="1162" y="14" width="88" height="24" rx="6" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1.1"/>
+       <text x="1206" y="30" text-anchor="middle" font-size="11.5" fill="#546E82">2 repos</text>
+
+  <!-- Multi-repo git rail -->
+  <path class="cm-arc" d="M 52 329 L 66 329 Q 72 329 72 323 L 72 109 Q 72 101 64 99 L 52 97" fill="none" stroke="#6BBCEB" stroke-width="2" stroke-linecap="round"/>
+  <line class="cm-rail" x1="52" y1="97" x2="52" y2="329" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Commit rows -->
+  
+      <g>
+        <!-- Timeline commit node -->
+        <rect class="sq cm-rad1" x="41" y="86" width="22" height="22" rx="5.5" fill="none" stroke="#0284C7" stroke-width="1.6"/>
+           <rect class="sq cm-rad2" x="41" y="86" width="22" height="22" rx="5.5" fill="none" stroke="#6BBCEB" stroke-width="1.2"/>
+        <rect class="sq cm-node" style="animation-delay:0.30s" x="45" y="90" width="14" height="14" rx="3.5" fill="#0284C7" stroke="#F3F8FC" stroke-width="2"/>
+
+        <!-- Row card background -->
+        <rect class="cm-card" style="animation-delay:0.30s" x="92" y="74" width="1154" height="46" rx="9" fill="#E2EEF7" fill-opacity="0.58" stroke="#0284C7" stroke-width="1.3"/>
+
+        <!-- Repo badge pill -->
+        <g class="cm-repo" style="animation-delay:0.30s">
+          <rect x="104" y="84" width="174" height="26" rx="6" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1.1"/>
+          <rect x="114" y="92" width="10" height="10" rx="2.5" fill="#0284C7"/>
+          <text x="131" y="101" font-size="12.5" font-weight="700" fill="#0F1E2E">longrcb05</text>
+        </g>
+
+        <!-- Hash + Commit message unveiled by laser scan -->
+        <g clip-path="url(#cm-msg-clip)">
+          <g class="cm-text" style="animation-delay:0.30s">
+            <text x="292" y="101" font-size="13" font-weight="700" fill="#0284C7">b9da1ec</text>
+            <text x="364" y="101" font-size="13.5" fill="#0F1E2E">Merge branch &#39;Long&#39; of https://github.com/longrcb05...</text>
+          </g>
+          <g class="cm-laser" style="animation-delay:0.45s">
+            <rect x="290" y="79" width="644" height="36" fill="#F3F8FC"/>
+            <rect x="290" y="79" width="644" height="36" fill="#E2EEF7" fill-opacity="0.58"/>
+            <rect x="280" y="81" width="10" height="32" rx="2" fill="#6BBCEB" opacity="0.25"/>
+            <rect x="286" y="81" width="4" height="32" rx="1.5" fill="#0284C7"/>
+            <rect x="288" y="91" width="7" height="12" rx="2" fill="#0284C7"/>
+          </g>
+        </g>
+
+        <!-- Diffstat (+add / -del + 4 squares) -->
+        <g class="cm-tail" style="animation-delay:0.90s">
+          <text x="1028" y="101" text-anchor="end" font-size="12" font-weight="700" fill="#0D9488">+0</text>
+          <text x="1090" y="101" text-anchor="end" font-size="12" font-weight="700" fill="#E11D48">-0</text>
+        </g>
+        <rect class="sq cm-sq" style="animation-delay:0.95s" x="1104" y="93" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:1.00s" x="1115" y="93" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:1.05s" x="1126" y="93" width="8" height="8" rx="2" fill="#E11D48"/><rect class="sq cm-sq" style="animation-delay:1.10s" x="1137" y="93" width="8" height="8" rx="2" fill="#E11D48"/>
+
+        <!-- Commit date pill -->
+        <g class="cm-tail" style="animation-delay:0.90s">
+          <rect x="1160" y="85" width="74" height="24" rx="6" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1"/>
+          <text x="1197" y="101" text-anchor="middle" font-size="11.5" fill="#546E82">Dec 23</text>
+        </g>
+      </g>
+
+      <g>
+        <!-- Timeline commit node -->
+        
+        <rect class="sq cm-node" style="animation-delay:0.66s" x="45" y="148" width="14" height="14" rx="3.5" fill="#0284C7" stroke="#F3F8FC" stroke-width="2"/>
+
+        <!-- Row card background -->
+        <rect class="cm-card" style="animation-delay:0.66s" x="92" y="132" width="1154" height="46" rx="9" fill="#E2EEF7" fill-opacity="0.32" stroke="#D3E3F0" stroke-width="1"/>
+
+        <!-- Repo badge pill -->
+        <g class="cm-repo" style="animation-delay:0.66s">
+          <rect x="104" y="142" width="174" height="26" rx="6" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1.1"/>
+          <rect x="114" y="150" width="10" height="10" rx="2.5" fill="#0284C7"/>
+          <text x="131" y="159" font-size="12.5" font-weight="700" fill="#0F1E2E">longrcb05</text>
+        </g>
+
+        <!-- Hash + Commit message unveiled by laser scan -->
+        <g clip-path="url(#cm-msg-clip)">
+          <g class="cm-text" style="animation-delay:0.66s">
+            <text x="292" y="159" font-size="13" font-weight="700" fill="#0284C7">550f8d2</text>
+            <text x="364" y="159" font-size="13.5" fill="#0F1E2E">feat(profile): nordic blue theme, dino game, live c...</text>
+          </g>
+          <g class="cm-laser" style="animation-delay:0.81s">
+            <rect x="290" y="137" width="644" height="36" fill="#F3F8FC"/>
+            <rect x="290" y="137" width="644" height="36" fill="#E2EEF7" fill-opacity="0.32"/>
+            <rect x="280" y="139" width="10" height="32" rx="2" fill="#6BBCEB" opacity="0.25"/>
+            <rect x="286" y="139" width="4" height="32" rx="1.5" fill="#0284C7"/>
+            <rect x="288" y="149" width="7" height="12" rx="2" fill="#0284C7"/>
+          </g>
+        </g>
+
+        <!-- Diffstat (+add / -del + 4 squares) -->
+        <g class="cm-tail" style="animation-delay:1.26s">
+          <text x="1028" y="159" text-anchor="end" font-size="12" font-weight="700" fill="#0D9488">+4313</text>
+          <text x="1090" y="159" text-anchor="end" font-size="12" font-weight="700" fill="#E11D48">-1415</text>
+        </g>
+        <rect class="sq cm-sq" style="animation-delay:1.31s" x="1104" y="151" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:1.36s" x="1115" y="151" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:1.41s" x="1126" y="151" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:1.46s" x="1137" y="151" width="8" height="8" rx="2" fill="#E11D48"/>
+
+        <!-- Commit date pill -->
+        <g class="cm-tail" style="animation-delay:1.26s">
+          <rect x="1160" y="143" width="74" height="24" rx="6" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1"/>
+          <text x="1197" y="159" text-anchor="middle" font-size="11.5" fill="#546E82">Dec 23</text>
+        </g>
+      </g>
+
+      <g>
+        <!-- Timeline commit node -->
+        
+        <rect class="sq cm-node" style="animation-delay:1.02s" x="45" y="206" width="14" height="14" rx="3.5" fill="#0284C7" stroke="#F3F8FC" stroke-width="2"/>
+
+        <!-- Row card background -->
+        <rect class="cm-card" style="animation-delay:1.02s" x="92" y="190" width="1154" height="46" rx="9" fill="#E2EEF7" fill-opacity="0.32" stroke="#D3E3F0" stroke-width="1"/>
+
+        <!-- Repo badge pill -->
+        <g class="cm-repo" style="animation-delay:1.02s">
+          <rect x="104" y="200" width="174" height="26" rx="6" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1.1"/>
+          <rect x="114" y="208" width="10" height="10" rx="2.5" fill="#0284C7"/>
+          <text x="131" y="217" font-size="12.5" font-weight="700" fill="#0F1E2E">longrcb05</text>
+        </g>
+
+        <!-- Hash + Commit message unveiled by laser scan -->
+        <g clip-path="url(#cm-msg-clip)">
+          <g class="cm-text" style="animation-delay:1.02s">
+            <text x="292" y="217" font-size="13" font-weight="700" fill="#0284C7">852a45c</text>
+            <text x="364" y="217" font-size="13.5" fill="#0F1E2E">Merge pull request #1 from longrcb05/Long</text>
+          </g>
+          <g class="cm-laser" style="animation-delay:1.17s">
+            <rect x="290" y="195" width="644" height="36" fill="#F3F8FC"/>
+            <rect x="290" y="195" width="644" height="36" fill="#E2EEF7" fill-opacity="0.32"/>
+            <rect x="280" y="197" width="10" height="32" rx="2" fill="#6BBCEB" opacity="0.25"/>
+            <rect x="286" y="197" width="4" height="32" rx="1.5" fill="#0284C7"/>
+            <rect x="288" y="207" width="7" height="12" rx="2" fill="#0284C7"/>
+          </g>
+        </g>
+
+        <!-- Diffstat (+add / -del + 4 squares) -->
+        <g class="cm-tail" style="animation-delay:1.62s">
+          <text x="1028" y="217" text-anchor="end" font-size="12" font-weight="700" fill="#0D9488">+6322</text>
+          <text x="1090" y="217" text-anchor="end" font-size="12" font-weight="700" fill="#E11D48">-45</text>
+        </g>
+        <rect class="sq cm-sq" style="animation-delay:1.67s" x="1104" y="209" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:1.72s" x="1115" y="209" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:1.77s" x="1126" y="209" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:1.82s" x="1137" y="209" width="8" height="8" rx="2" fill="#E11D48"/>
+
+        <!-- Commit date pill -->
+        <g class="cm-tail" style="animation-delay:1.62s">
+          <rect x="1160" y="201" width="74" height="24" rx="6" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1"/>
+          <text x="1197" y="217" text-anchor="middle" font-size="11.5" fill="#546E82">Dec 23</text>
+        </g>
+      </g>
+
+      <g>
+        <!-- Timeline commit node -->
+        
+        <rect class="sq cm-node" style="animation-delay:1.38s" x="45" y="264" width="14" height="14" rx="3.5" fill="#0284C7" stroke="#F3F8FC" stroke-width="2"/>
+
+        <!-- Row card background -->
+        <rect class="cm-card" style="animation-delay:1.38s" x="92" y="248" width="1154" height="46" rx="9" fill="#E2EEF7" fill-opacity="0.32" stroke="#D3E3F0" stroke-width="1"/>
+
+        <!-- Repo badge pill -->
+        <g class="cm-repo" style="animation-delay:1.38s">
+          <rect x="104" y="258" width="174" height="26" rx="6" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1.1"/>
+          <rect x="114" y="266" width="10" height="10" rx="2.5" fill="#0284C7"/>
+          <text x="131" y="275" font-size="12.5" font-weight="700" fill="#0F1E2E">longrcb05</text>
+        </g>
+
+        <!-- Hash + Commit message unveiled by laser scan -->
+        <g clip-path="url(#cm-msg-clip)">
+          <g class="cm-text" style="animation-delay:1.38s">
+            <text x="292" y="275" font-size="13" font-weight="700" fill="#0284C7">08db243</text>
+            <text x="364" y="275" font-size="13.5" fill="#0F1E2E">feat(profile): add animated SVG square cards README</text>
+          </g>
+          <g class="cm-laser" style="animation-delay:1.53s">
+            <rect x="290" y="253" width="644" height="36" fill="#F3F8FC"/>
+            <rect x="290" y="253" width="644" height="36" fill="#E2EEF7" fill-opacity="0.32"/>
+            <rect x="280" y="255" width="10" height="32" rx="2" fill="#6BBCEB" opacity="0.25"/>
+            <rect x="286" y="255" width="4" height="32" rx="1.5" fill="#0284C7"/>
+            <rect x="288" y="265" width="7" height="12" rx="2" fill="#0284C7"/>
+          </g>
+        </g>
+
+        <!-- Diffstat (+add / -del + 4 squares) -->
+        <g class="cm-tail" style="animation-delay:1.98s">
+          <text x="1028" y="275" text-anchor="end" font-size="12" font-weight="700" fill="#0D9488">+6368</text>
+          <text x="1090" y="275" text-anchor="end" font-size="12" font-weight="700" fill="#E11D48">-45</text>
+        </g>
+        <rect class="sq cm-sq" style="animation-delay:2.03s" x="1104" y="267" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:2.08s" x="1115" y="267" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:2.13s" x="1126" y="267" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:2.18s" x="1137" y="267" width="8" height="8" rx="2" fill="#E11D48"/>
+
+        <!-- Commit date pill -->
+        <g class="cm-tail" style="animation-delay:1.98s">
+          <rect x="1160" y="259" width="74" height="24" rx="6" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1"/>
+          <text x="1197" y="275" text-anchor="middle" font-size="11.5" fill="#546E82">Dec 23</text>
+        </g>
+      </g>
+
+      <g>
+        <!-- Timeline commit node -->
+        
+        <rect class="sq cm-node" style="animation-delay:1.74s" x="45" y="322" width="14" height="14" rx="3.5" fill="#0D9488" stroke="#F3F8FC" stroke-width="2"/>
+
+        <!-- Row card background -->
+        <rect class="cm-card" style="animation-delay:1.74s" x="92" y="306" width="1154" height="46" rx="9" fill="#E2EEF7" fill-opacity="0.32" stroke="#D3E3F0" stroke-width="1"/>
+
+        <!-- Repo badge pill -->
+        <g class="cm-repo" style="animation-delay:1.74s">
+          <rect x="104" y="316" width="174" height="26" rx="6" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1.1"/>
+          <rect x="114" y="324" width="10" height="10" rx="2.5" fill="#0D9488"/>
+          <text x="131" y="333" font-size="12.5" font-weight="700" fill="#0F1E2E">DriveLinker</text>
+        </g>
+
+        <!-- Hash + Commit message unveiled by laser scan -->
+        <g clip-path="url(#cm-msg-clip)">
+          <g class="cm-text" style="animation-delay:1.74s">
+            <text x="292" y="333" font-size="13" font-weight="700" fill="#0284C7">d183cc4</text>
+            <text x="364" y="333" font-size="13.5" fill="#0F1E2E">Merge pull request #97 from longrcb05/Long</text>
+          </g>
+          <g class="cm-laser" style="animation-delay:1.89s">
+            <rect x="290" y="311" width="644" height="36" fill="#F3F8FC"/>
+            <rect x="290" y="311" width="644" height="36" fill="#E2EEF7" fill-opacity="0.32"/>
+            <rect x="280" y="313" width="10" height="32" rx="2" fill="#6BBCEB" opacity="0.25"/>
+            <rect x="286" y="313" width="4" height="32" rx="1.5" fill="#0284C7"/>
+            <rect x="288" y="323" width="7" height="12" rx="2" fill="#0284C7"/>
+          </g>
+        </g>
+
+        <!-- Diffstat (+add / -del + 4 squares) -->
+        <g class="cm-tail" style="animation-delay:2.34s">
+          <text x="1028" y="333" text-anchor="end" font-size="12" font-weight="700" fill="#0D9488">+488</text>
+          <text x="1090" y="333" text-anchor="end" font-size="12" font-weight="700" fill="#E11D48">-3560</text>
+        </g>
+        <rect class="sq cm-sq" style="animation-delay:2.39s" x="1104" y="325" width="8" height="8" rx="2" fill="#0D9488"/><rect class="sq cm-sq" style="animation-delay:2.44s" x="1115" y="325" width="8" height="8" rx="2" fill="#E11D48"/><rect class="sq cm-sq" style="animation-delay:2.49s" x="1126" y="325" width="8" height="8" rx="2" fill="#E11D48"/><rect class="sq cm-sq" style="animation-delay:2.54s" x="1137" y="325" width="8" height="8" rx="2" fill="#E11D48"/>
+
+        <!-- Commit date pill -->
+        <g class="cm-tail" style="animation-delay:2.34s">
+          <rect x="1160" y="317" width="74" height="24" rx="6" fill="#F3F8FC" stroke="#D3E3F0" stroke-width="1"/>
+          <text x="1197" y="333" text-anchor="middle" font-size="11.5" fill="#546E82">Dec 22</text>
+        </g>
+      </g>
+
+  <!-- Traveling energy pulse packet -->
+  <rect class="cm-pulse" x="0" y="0" width="8" height="8" rx="2" fill="#0284C7" stroke="#F3F8FC" stroke-width="1.4"/>
+  
+</svg>
