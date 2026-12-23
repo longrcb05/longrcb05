@@ -1,0 +1,117 @@
+{
+  "username": "longrcb05",
+  "name": "NHATLONG",
+  "fullName": "Nguyen Nhat Long",
+  "role": "Student at Duy Tan University — building clean web & software",
+  "location": "Da Nang, Vietnam",
+  "photo": "avatar.jpg",
+  "photoCrop": {
+    "left": 18,
+    "top": 10,
+    "size": 256
+  },
+  "about": [
+    {
+      "message": "feat(profile): crafting animated SVG square-grid profile cards",
+      "date": "today"
+    },
+    {
+      "message": "learn(web): diving deeper into JS, Tailwind CSS & backend APIs",
+      "date": "this week"
+    },
+    {
+      "message": "ship(uni): completed web & data-structure coursework projects",
+      "date": "last month"
+    },
+    {
+      "message": "init(dev): wrote my first C/C++ programs at Duy Tan University",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "HTML5", "icon": "html5" },
+    { "name": "CSS3", "icon": "css" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "PHP", "icon": "php" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "C", "icon": "c" },
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "Java", "icon": "java" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub", "icon": "github" }
+  ],
+  "projects": [
+    {
+      "name": "longrcb05",
+      "url": "https://github.com/longrcb05/longrcb05",
+      "description": "Animated SVG square-grid GitHub profile cards built with vanilla Node.js.",
+      "language": "JavaScript",
+      "tags": ["svg", "node", "github-actions"]
+    },
+    {
+      "name": "dtu-web-portal",
+      "url": "https://github.com/longrcb05",
+      "description": "Responsive student web interface styled with Tailwind CSS and PHP backend.",
+      "language": "PHP",
+      "tags": ["tailwind", "php", "web"]
+    },
+    {
+      "name": "algo-playground",
+      "url": "https://github.com/longrcb05",
+      "description": "Data structures and algorithm practice solutions written in C++ and Java.",
+      "language": "C++",
+      "tags": ["algorithms", "dsa", "cpp"]
+    },
+    {
+      "name": "py-toolkit",
+      "url": "https://github.com/longrcb05",
+      "description": "Handy Python automation scripts and study helpers for everyday workflows.",
+      "language": "Python",
+      "tags": ["python", "cli", "automation"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "handle": "@longrcb05",
+      "icon": "github",
+      "url": "https://github.com/longrcb05"
+    },
+    {
+      "label": "Instagram",
+      "handle": "@longrcb05",
+      "icon": "instagram",
+      "url": "https://www.instagram.com/longrcb05"
+    },
+    {
+      "label": "Facebook",
+      "handle": "@longrcb05",
+      "icon": "facebook",
+      "url": "https://www.facebook.com/longrcb05"
+    },
+    {
+      "label": "Telegram",
+      "handle": "@longrcb05",
+      "icon": "telegram",
+      "url": "https://t.me/longrcb05"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
