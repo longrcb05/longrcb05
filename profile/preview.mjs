@@ -69,6 +69,7 @@ function buildReadmeStackHtml(config, mode, cacheBust) {
         <div class="row">${img('streak', 'Contribution streak', '100%')}</div>
         <div class="row">${img('projects-header', 'Featured projects', '100%')}</div>
         ${projectRows.join('\n')}
+        <div class="row">${img('commits', 'Recent repository commits', '100%')}</div>
         <div class="row links">${linkButtons}</div>
         <div class="row">${img('footer', 'git push origin main', '100%')}</div>
       </article>
@@ -88,8 +89,8 @@ function buildHtml(config, cacheBust) {
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: #181416;
-      color: #f4ecea;
+      background: #0b121b;
+      color: #eef6fc;
       padding: 24px 20px 64px;
     }
     header.toolbar {
@@ -101,8 +102,8 @@ function buildHtml(config, cacheBust) {
       justify-content: space-between;
       gap: 12px;
       padding: 14px 18px;
-      background: #231c1e;
-      border: 1px solid #3a2d30;
+      background: #121d2b;
+      border: 1px solid #22354a;
       border-radius: 12px;
     }
     .toolbar h1 {
@@ -113,7 +114,7 @@ function buildHtml(config, cacheBust) {
     .toolbar p {
       margin: 2px 0 0;
       font-size: 12.5px;
-      color: #b7a4a1;
+      color: #8ca6bc;
     }
     .controls {
       display: flex;
@@ -121,9 +122,9 @@ function buildHtml(config, cacheBust) {
       flex-wrap: wrap;
     }
     .controls button {
-      border: 1px solid #4a373b;
-      background: #2c2225;
-      color: #f4ecea;
+      border: 1px solid #29415a;
+      background: #172536;
+      color: #eef6fc;
       border-radius: 8px;
       padding: 8px 14px;
       font-size: 13px;
@@ -131,8 +132,8 @@ function buildHtml(config, cacheBust) {
       cursor: pointer;
     }
     .controls button.active {
-      background: #e1141a;
-      border-color: #ff5a5e;
+      background: #0284c7;
+      border-color: #38bdf8;
       color: #fff;
     }
     main.stage {
